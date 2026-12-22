@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#0e1a2b">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#060b13">
+<meta name="robots" content="noindex">
+<title>CFO Simulator</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css?v=20261222a">
+</head>
+<body>
+<header id="top">
+  <button class="brand" id="nav-home" title="Startseite" aria-label="Startseite"><span class="mark" aria-hidden="true">H</span><span class="word">CFO Simulator</span></button>
+  <div id="kpis"></div>
+  <nav>
+    <button id="nav-lang" class="langbtn">EN</button>
+    <button id="nav-ask" class="ask-only" title="Fragen" aria-label="Fragen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.5a7.5 7.5 0 0 1-11 6.6L4 20l1-4.2A7.5 7.5 0 1 1 20 12.5Z"/><path d="M10.2 10a2.3 2.3 0 1 1 3.2 2.1c-.8.3-1.4.9-1.4 1.7"/><path d="M12 16.6h.01"/></svg></button>
+    <button id="nav-formeln" title="Formelbuch" aria-label="Formelbuch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/></svg></button>
+    <button id="nav-menu" title="Einstellungen" aria-label="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+  </nav>
+</header>
+<main id="app"></main>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="engine.js?v=20261222a"></script>
+<script src="content/portraits.js?v=20261222a"></script>
+<script src="content/pixel.js?v=20261222a"></script>
+<script src="content/buehne.js?v=20261222a"></script>
+<script src="content/kap1.js?v=20261222a"></script>
+<script src="content/kap2.js?v=20261222a"></script>
+<script src="content/kap3.js?v=20261222a"></script>
+<script src="content/kap4.js?v=20261222a"></script>
+<script src="content/kap5.js?v=20261222a"></script>
+<script src="content/kap6.js?v=20261222a"></script>
+<script src="content/kap7.js?v=20261222a"></script>
+<script src="content/kap8.js?v=20261222a"></script>
+<script src="content/kap9.js?v=20261222a"></script>
+<script src="content/kap10.js?v=20261222a"></script>
+<script src="content/kap11.js?v=20261222a"></script>
+<script src="content/theorie.js?v=20261222a"></script>
+<script src="content/reels.js?v=20261222a"></script>
+<script src="content/zwiebel.js?v=20261222a"></script>
+<script src="content/glossar.js?v=20261222a"></script>
+<script src="content/readings.js?v=20261222a"></script>
+<script src="content/probe.js?v=20261222a"></script>
+<script src="content/probe2.js?v=20261222a"></script>
+<script src="content/annahmen.js?v=20261222a"></script>
+<script>GAME.boot();</script>
+</body>
+</html>
