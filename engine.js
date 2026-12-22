@@ -1437,7 +1437,7 @@
         h('div', { class: 'label' }, st.boss ? u('bossTable') : u('table'), chipSlide(st)),
         rich(st.q, ctx.p, ctx.c));
       const inputs = [];
-      const isPct = (x) => /%/.test(String(T(x)));
+      const isPct = (x) => /\(%\)/.test(String(T(x))); // nur «(%)»: «NPV @ 20 %» ist ein Betrag
       const tbl = h('table', { class: 'tbl rich' },
         h('thead', {}, h('tr', {}, ...cols.map((c) => h('th', {}, c)))),
         h('tbody', {}, ...rows.map((r) => h('tr', {}, h('td', {}, gloss(T(r.label), ctx.c && ctx.c.nr, true)), ...r.cells.map((cell, ci) => {

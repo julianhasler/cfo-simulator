@@ -132,7 +132,7 @@
           { t: 'say', who: 'praezis', text: L('Die erste Generation ist ein Lernprojekt. Die zweite, in drei Jahren, wäre das eigentliche Geschäft. Ohne die erste können wir die zweite aber nicht bauen.', 'The first generation is a learning project. The second, in three years, would be the real business. But without the first we cannot build the second.') },
           {
             t: 'table', xp: 8, q: L('Erwartete Cash Flows (Stand heute, Mio., Kapitalkosten 20 %). Berechne die NPVs wie auf der Folie.', 'Expected cash flows (as of today, m, cost of capital 20%). Compute the NPVs as on the slide.'),
-            cols: ['', L('Cash Flows', 'Cash flows'), 'NPV @ 20 %'],
+            cols: ['', L('Cash Flows', 'Cash flows'), L('NPV @ 20 % (Mio.)', 'NPV @ 20% (m)')],
             rows: [
               { label: L('1. Generation (Jahr 0–5)', '1st generation (years 0–5)'), cells: ['−450, 60, 59, 195, 310, 125', { a: -450 + 60 / 1.2 + 59 / 1.44 + 195 / 1.728 + 310 / 1.2 ** 4 + 125 / 1.2 ** 5 }] },
               { label: L('2. Generation, Wert in Jahr 3', '2nd generation, value at year 3'), cells: ['−900; 120, 118, 390, 620, 250', { a: -900 + 120 / 1.2 + 118 / 1.44 + 390 / 1.728 + 620 / 1.2 ** 4 + 250 / 1.2 ** 5 }] },
