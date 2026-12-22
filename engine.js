@@ -132,6 +132,8 @@
       quit: 'Beenden', cardOf: (i, n) => `Karte ${i} von ${n}`, coffeeEnd: (r, n) => `${r} von ${n} auf Anhieb richtig`, office: 'Zurück ins Büro', round: 'Noch eine Runde',
       bookTitle: 'Formelbuch', bookDesc: 'Dein wachsendes Cheat Sheet. Jede Formel wird freigeschaltet, sobald sie im Spiel vorkommt.', locked: ' – wird im Spiel freigeschaltet', close: 'Schliessen',
       menuTitle: 'Einstellungen & Spielstand', saveDesc: 'Der Fortschritt wird automatisch in diesem Browser gespeichert. Für ein anderes Gerät: Spielstand als Text kopieren und dort einfügen.',
+      jumpT: 'Mit «Fragen» auf claude.ai spielen', jumpS: 'Dein Fortschritt wird kopiert, drüben fügst du ihn nur noch ein. Dort kannst du Claude zu jeder Aufgabe fragen (mit deinem eigenen Claude-Konto).', jumpNew: 'Lieber auf claude.ai spielen und Claude Fragen stellen können?', jumpGo: 'Zur claude.ai-Version',
+      jumpFail: 'Der Browser hat das Kopieren blockiert. Kopiere diesen Text selbst und füge ihn auf claude.ai ein.', pasteT: 'Spielstand einfügen', pasteP: 'Dein Fortschritt liegt schon in der Zwischenablage. Klicke ins Feld und füge ihn ein: **⌘V** (Mac), **Strg+V** (Windows) oder lange tippen (Handy).', pastePh: 'Hier einfügen', pasteOver: (x) => `**Achtung:** Hier gibt es schon einen Spielstand mit ${x} XP. Er wird dabei ersetzt.`, pasteKeep: 'Hiesigen behalten', pasteNone: 'Ohne Spielstand starten',
       copy: 'Kopieren', copied: 'In die Zwischenablage kopiert', copyManual: 'Text ist markiert – bitte manuell kopieren', exportHelp: 'Kopiere diesen Text und füge ihn auf dem anderen Gerät unter «Importieren» ein (z. B. per Notiz, Mail oder Nachricht an dich selbst).', importHelp: 'Füge den kopierten Spielstand ein oder wähle eine gespeicherte Datei.', importPh: 'Spielstand hier einfügen …', load: 'Laden', fromFile: 'Aus Datei …', resetYes: 'Ja, alles löschen', cancel: 'Abbrechen',
       exp: 'Exportieren', imp: 'Importieren', name: 'Name:', save: 'Speichern', saved: 'Gespeichert', loaded: 'Spielstand geladen', invalid: 'Datei ist kein gültiger Spielstand',
       language: 'Sprache', stats: 'Statistik', statsLine: (s) => `Richtig gelöst: **${s.ok}** · Fehlversuche: **${s.wrong}** · Hinweise: **${s.hints}** · Lösungen angezeigt: **${s.reveals}** · Übersprungen: **${s.skips || 0}**`,
@@ -191,6 +193,8 @@
       quit: 'Quit', cardOf: (i, n) => `Card ${i} of ${n}`, coffeeEnd: (r, n) => `${r} of ${n} right first time`, office: 'Back to the office', round: 'Another round',
       bookTitle: 'Formula book', bookDesc: 'Your growing cheat sheet. Each formula unlocks as soon as it appears in the game.', locked: ' – unlocks during play', close: 'Close',
       menuTitle: 'Settings & save game', saveDesc: 'Progress is saved automatically in this browser. For another device: copy your save game as text and paste it there.',
+      jumpT: 'Play with “Ask” on claude.ai', jumpS: 'Your progress gets copied, you just paste it over there. There you can ask Claude about any task (using your own Claude account).', jumpNew: 'Rather play on claude.ai, where you can ask Claude questions?', jumpGo: 'Go to the claude.ai version',
+      jumpFail: 'The browser blocked copying. Copy this text yourself and paste it on claude.ai.', pasteT: 'Paste your save', pasteP: 'Your progress is already on the clipboard. Click into the field and paste it: **⌘V** (Mac), **Ctrl+V** (Windows) or a long press (phone).', pastePh: 'Paste here', pasteOver: (x) => `**Careful:** there is already a save here with ${x} XP. Pasting replaces it.`, pasteKeep: 'Keep the one here', pasteNone: 'Start without a save',
       copy: 'Copy', copied: 'Copied to clipboard', copyManual: 'Text is selected – please copy it manually', exportHelp: 'Copy this text and paste it under "Import" on the other device (e.g. via a note, email or a message to yourself).', importHelp: 'Paste the copied save game or choose a saved file.', importPh: 'Paste save game here …', load: 'Load', fromFile: 'From file …', resetYes: 'Yes, delete everything', cancel: 'Cancel',
       exp: 'Export', imp: 'Import', name: 'Name:', save: 'Save', saved: 'Saved', loaded: 'Save game loaded', invalid: 'This file is not a valid save game',
       language: 'Language', stats: 'Statistics', statsLine: (s) => `Solved: **${s.ok}** · Wrong attempts: **${s.wrong}** · Hints: **${s.hints}** · Solutions shown: **${s.reveals}** · Skipped: **${s.skips || 0}**`,
@@ -264,6 +268,44 @@
   function save() {
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { /* ignorieren */ }
     renderKpis();
+  }
+  /* ---------- Wechsel zur claude.ai-Version ---------- */
+  // claude.ai reicht vom Link nur einen kurzen #namen an die Seite weiter (152 Zeichen kamen nicht an), darum reist der Spielstand über die Zwischenablage.
+  const CLAUDE_URL = 'https://claude.ai/artifact/6K6TijRsEqAi1x6wCUkxCc';
+  async function jump() {
+    if (!S) { location.href = CLAUDE_URL; return; }
+    const url = CLAUDE_URL + '#import-' + LANG, txt = JSON.stringify(S);
+    try { await navigator.clipboard.writeText(txt); location.href = url; } catch (e) {
+      const ta = h('textarea', { readonly: true, rows: 4, 'aria-label': u('exp') }, txt);
+      view = jump;
+      show(h('button', { class: 'btn ghost small back', onclick: home }, u('back')), h('div', { class: 'card savebox' }, h('h2', {}, u('jumpT')), h('p', {}, u('jumpFail')), ta, h('div', { class: 'actions' }, h('a', { class: 'btn', href: url }, u('jumpGo')))));
+      ta.focus(); ta.select();
+    }
+  }
+  function arrive() {
+    const lang = (/^#import-(de|en)$/.exec(location.hash) || [])[1];
+    if (!lang) return;
+    location.hash = 'start'; // sonst fragt jedes Neuladen wieder
+    if (lang !== LANG) setLang(lang);
+    const card = () => {
+      view = card;
+      const ta = h('textarea', { id: 'save-paste', rows: 4, placeholder: u('pastePh'), 'aria-label': u('pasteT'), oninput: () => loadText(ta.value) });
+      show(h('div', { class: 'card savebox' }, h('h2', {}, u('pasteT')), rich(u('pasteP')), S ? rich(u('pasteOver', G.f(S.kpi.xp, 0))) : null, ta,
+        h('div', { class: 'actions' }, h('button', { class: 'btn ghost', onclick: home }, S ? u('pasteKeep') : u('pasteNone')))));
+      ta.focus();
+    };
+    card();
+  }
+  // Spielstand als Text: funktioniert auch dort, wo Downloads und Popups blockiert sind
+  function loadText(txt) {
+    try {
+      const o = JSON.parse(txt);
+      if (!o || !o.kpi || !o.prog) throw new Error('kein Spielstand');
+      S = Object.assign(blank(), o);
+      save();
+      toast(u('loaded'));
+      home();
+    } catch (e) { toast(u('invalid')); }
   }
   function setLang(l) {
     LANG = l;
@@ -624,6 +666,10 @@
           h('button', { class: 'btn', onclick: () => playScene(cont.id, S.cur.list, S.cur.idx) }, u('cont')),
           h('span', { class: 'muted' }, `${u('chapter')} ${cont.nr}: ${T(contScene.title)}`)) : null
       ),
+      window.claude ? null : h('button', { class: 'tile onion-tile', onclick: jump },
+        h('span', { class: 'tool-px', 'aria-hidden': 'true', html: (G.portraits || {}).modi || '' }),
+        h('span', { class: 'onion-tile-txt' }, h('span', { class: 't' }, u('jumpT')), h('span', { class: 's' }, u('jumpS'))),
+        h('span', { class: 'onion-tile-arrow', 'aria-hidden': 'true' })),
       h('div', { class: 'grid2 quick' },
         h('button', { class: 'tile', onclick: kaffee }, toolIcon('coffee'), h('span', { class: 't' }, u('coffee')), h('span', { class: 's' }, due ? u('coffeeDue', due) : u('coffeeFree'))),
         h('button', { class: 'tile', onclick: () => reels() }, toolIcon('reel'), h('span', { class: 't' }, u('reels')), h('span', { class: 's' }, u('reelsSub', Object.keys((S.reels || {}).seen || {}).length, (G.reels || []).length))),
@@ -763,7 +809,8 @@
         heroTitle('CFO Simulator'),
         h('p', { class: 'tag' }, u('obTag')),
         rich(u('obStory')),
-        h('div', { class: 'row', style: 'margin-top:14px' }, name, h('button', { class: 'btn', onclick: start }, u('start')))
+        h('div', { class: 'row', style: 'margin-top:14px' }, name, h('button', { class: 'btn', onclick: start }, u('start'))),
+        window.claude ? null : h('p', { class: 'tag jump-new' }, u('jumpNew') + ' ', h('button', { class: 'linkish', onclick: jump }, u('jumpGo')))
       ),
       h('div', { class: 'card' }, h('h3', {}, u('howTitle')), rich(u('howText')))
     );
@@ -2575,17 +2622,6 @@ Antworte auf Deutsch (Schweizer Rechtschreibung mit «ss»). Erkläre Schritt f�
     const langRow = h('div', { class: 'row' }, h('span', {}, u('language') + ':'),
       ...[['de', 'Deutsch'], ['en', 'English']].map(([l, n]) => h('button', { class: 'btn small' + (LANG === l ? '' : ' ghost'), onclick: () => setLang(l) }, n)));
     if (!S) return show(h('button', { class: 'btn ghost small back', onclick: home }, u('back')), h('div', { class: 'card' }, h('h2', {}, u('menuTitle')), langRow));
-    // Spielstand als Text: funktioniert auch dort, wo Downloads und Popups blockiert sind
-    const loadText = (txt) => {
-      try {
-        const o = JSON.parse(txt);
-        if (!o || !o.kpi || !o.prog) throw new Error('kein Spielstand');
-        S = Object.assign(blank(), o);
-        save();
-        toast(u('loaded'));
-        home();
-      } catch (e) { toast(u('invalid')); }
-    };
     const file = h('input', { type: 'file', id: 'save-file', accept: 'application/json,text/plain,.json,.txt', hidden: true });
     file.addEventListener('change', async () => { const f = file.files[0]; if (f) loadText(await f.text()); });
     const box = h('div', { class: 'savebox' });
@@ -2659,6 +2695,8 @@ Antworte auf Deutsch (Schweizer Rechtschreibung mit «ss»). Erkläre Schritt f�
     document.getElementById('nav-lang').onclick = () => setLang(LANG === 'de' ? 'en' : 'de');
     renderTop();
     home();
+    arrive();
+    window.addEventListener('hashchange', arrive);
     // KaTeX lädt per defer: Formeln, die vorher gerendert wurden, nachträglich setzen
     window.addEventListener('load', () => {
       document.querySelectorAll('.tex[data-pending]').forEach((el) => {

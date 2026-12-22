@@ -1755,3 +1755,7 @@ body.reel-mode main { padding-top: 14px; padding-bottom: 0; }
 .asm-ref { margin: 10px 0 0; font-size: 13px; }
 @media (max-width: 560px) { .asm-switch-res dl, .asm-body dl { grid-template-columns: 1fr; gap: 2px; } .asm-switch-res dd, .asm-body dd { margin-bottom: 8px; } .drawer-tabs { overflow-x: auto; } .drawer-tab { font-size: 15px; white-space: nowrap; } }
 @media (prefers-reduced-motion: reduce) { .pullout details > .rich { animation: fade 160ms ease both; } }
+
+/* Wechsel zur claude.ai-Version */
+.jump-new { margin: 18px 0 0; font-size: 15px; }
+.linkish { background: none; border: 0; padding: 10px 2px; font: inherit; color: var(--bronze-on-bar); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
