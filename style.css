@@ -1759,3 +1759,5 @@ body.reel-mode main { padding-top: 14px; padding-bottom: 0; }
 /* Wechsel zur claude.ai-Version */
 .jump-new { margin: 18px 0 0; font-size: 15px; }
 .linkish { background: none; border: 0; padding: 10px 2px; font: inherit; color: var(--bronze-on-bar); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* Mit Fragen-Knopf wird die Kopfzeile auf dem Handy zu eng: VR-Vertrauen weglassen */
+@media (max-width: 480px) { html.can-ask #kpis > .kpi:nth-child(2) { display: none; } }
