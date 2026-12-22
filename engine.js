@@ -29,8 +29,10 @@
   const DAY = 864e5;
   const KOUT = window.KATEX_OUTPUT || 'htmlAndMathml'; // 'mathml' wenn das KaTeX-CSS nicht geladen werden darf
   const BOX_DAYS = [0, 0, 1, 3, 7, 16];
-  // Karriereleiter wie im Investmentbanking; Farben und Effekte steigen von Bronze bis Top 500
-  const RANKS = [[0, 'Praktikant/in', 'Intern'], [80, 'Analyst', 'Analyst'], [200, 'Associate', 'Associate'], [350, 'Vice President', 'Vice President'], [550, 'Director', 'Director'], [800, 'Managing Director', 'Managing Director'], [1100, 'Group Head', 'Group Head'], [1450, 'Partner', 'Partner'], [1900, 'Chairman', 'Chairman']];
+  // Karriereleiter wie im Investmentbanking; Farben und Medaillen steigen von Bronze bis Top 500.
+  // Ein Durchgang bringt höchstens ~3750 XP (Story), 330 (Nebenquests), 1400 (Prüfungsaufgaben), 520 (Probeprüfungen):
+  // Partner geht fast nur mit der Story, Chairman braucht auch die Prüfungsaufgaben.
+  const RANKS = [[0, 'Praktikant/in', 'Intern'], [100, 'Analyst', 'Analyst'], [300, 'Associate', 'Associate'], [650, 'Vice President', 'Vice President'], [1100, 'Director', 'Director'], [1700, 'Managing Director', 'Managing Director'], [2400, 'Group Head', 'Group Head'], [3300, 'Partner', 'Partner'], [4500, 'Chairman', 'Chairman']];
   const RANK_META = [
     { tier: 'bronze', who: 'dieter', q: { de: 'There is no free lunch. Aber der Kaffee ist gratis, also hol schon mal welchen. Für alle.', en: 'There is no free lunch. But the coffee is free, so go and get some. For everyone.' } },
     { tier: 'silver', who: 'vera', q: { de: 'Langfristig sind wir alle tot, sagte Keynes. Kurzfristig sitzt du bis drei Uhr morgens in Excel.', en: 'In the long run we are all dead, said Keynes. In the short run you are in Excel until 3 a.m.' } },
@@ -42,18 +44,35 @@
     { tier: 'grandmaster', who: 'bilanz', q: { de: 'Märkte können länger irrational bleiben, als Sie solvent bleiben. Der Verwaltungsrat übrigens auch.', en: 'Markets can stay irrational longer than you can stay solvent. So, incidentally, can the board.' } },
     { tier: 'top500', who: 'modi', q: { de: 'Die Kapitalstruktur ist irrelevant, haben Merton und ich bewiesen. Du bist es ab heute nicht mehr.', en: 'Capital structure is irrelevant, Merton and I proved. As of today, you are not.' } }
   ];
-  // Abzeichen: Winkel für die ersten Stufen, dann Wappen, Edelsteine, Flügel und Stern mit Lorbeer
-  const INSIGNIA = [
-    '<path d="M10 29l14-10 14 10v6L24 25 10 35Z"/>',
-    '<path d="M10 22l14-10 14 10v5.5L24 17.5 10 27.5Z"/><path d="M10 32l14-10 14 10v5.5L24 27.5 10 37.5Z"/>',
-    '<path d="M10 17l14-9 14 9v5L24 13 10 22Z"/><path d="M10 26.5l14-9 14 9v5l-14-9-14 9Z"/><path d="M10 36l14-9 14 9v5l-14-9-14 9Z"/>',
-    '<path d="M24 6 39 11v12c0 9.5-6.4 16.4-15 19.5C15.4 39.4 9 32.5 9 23V11Z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 26l8.5-6 8.5 6v4.6l-8.5-6-8.5 6Z"/><path d="M15.5 19l8.5-6 8.5 6v4.2l-8.5-6-8.5 6Z"/>',
-    '<path d="M24 5 39.5 14v20L24 43 8.5 34V14Z"/><path d="M24 13.5 32 18.2v11.6L24 34.5l-8-4.7V18.2Z" fill="#fff" fill-opacity=".38"/>',
-    '<path d="M14 9h20l9 11-19 21L5 20Z"/><path d="M5 20h38M18.5 9 14 20l10 21 10-21-4.5-11" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>',
-    '<path d="M24 4 40.5 9.5v13.5c0 10.4-7 17.9-16.5 21.2C14.5 40.9 7.5 33.4 7.5 23V9.5Z"/><path d="M24 13.5l3 6.4 7 .7-5.3 4.7 1.6 6.9L24 28.7l-6.3 3.5 1.6-6.9-5.3-4.7 7-.7Z" fill="#fff" fill-opacity=".6"/>',
-    '<path d="M24 10 30.5 24 24 39 17.5 24Z"/><path d="M17.5 22.5C11 20.5 6 15 3.5 8.5 10 10.5 14.5 13 17.5 17ZM30.5 22.5c6.5-2 11.5-7.5 14-14-6.5 2-11 4.5-14 8.5ZM17.5 27.5c-5.5 1-9.5 4-12 9.5 5.5-1 9-3 12-5.5ZM30.5 27.5c5.5 1 9.5 4 12 9.5-5.5-1-9-3-12-5.5Z"/>',
-    '<path d="M24 5l3.8 10.2 10.9.4-8.6 6.8 3 10.4L24 26.9l-9.1 5.9 3-10.4-8.6-6.8 10.9-.4Z"/><path d="M8.5 25c1 7.6 6.4 13 13.6 15M39.5 25c-1 7.6-6.4 13-13.6 15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M8.6 30.5l-3.4.9M11.4 35.6l-3.2 2.2M39.4 30.5l3.4.9M36.6 35.6l3.2 2.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'
-  ];
+  // Medaillen: Münze → Schild → Schild mit Flügeln → dazu Krone und Lorbeer. Farben kommen aus --tier/-2/-hi (style.css)
+  const medal = (() => {
+    const star = (x, y, r) => `<path d="M${Array.from({ length: 10 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 5, q = k % 2 ? r * .42 : r; return (x + q * Math.cos(a)).toFixed(1) + ' ' + (y + q * Math.sin(a)).toFixed(1); }).join('L')}Z"/>`;
+    const chevrons = (n) => Array.from({ length: n }, (_, k) => { const y = 47 - n * 4.5 + k * 10; return `<path d="M35 ${y}l13-9 13 9v6l-13-9-13 9Z"/>`; }).join('');
+    const gem = '<path d="M39 32h18l7 9-16 19-16-19Z"/><path d="M32 41h32M43 32l-3 9 8 19 8-19-3-9" fill="none" stroke="var(--tier)" stroke-width="1.6"/>';
+    const coin = '<circle cx="48" cy="44" r="28"/>';
+    const cog = `<path d="M${Array.from({ length: 48 }, (_, k) => { const a = k * Math.PI / 24, q = k % 4 < 2 ? 30.5 : 27.5; return (48 + q * Math.cos(a)).toFixed(1) + ' ' + (44 + q * Math.sin(a)).toFixed(1); }).join('L')}Z"/>`;
+    const shield = '<path d="M48 14 75 21v22c0 16-11 26-27 32C32 69 21 59 21 43V21Z"/>';
+    const both = (p) => p + `<g transform="matrix(-1 0 0 1 96 0)">${p}</g>`;
+    const wing = '<path d="M24 28C14 27 6 22 1 13c0 14 8 24 23 27Z"/><path d="M24 40C16 39 9 36 4 29c1 12 8 20 20 22Z"/><path d="M25 51c-6 0-11-2-15-7 2 10 8 15 17 17Z"/>';
+    const laurel = Array.from({ length: 6 }, (_, k) => { const a = (100 + k * 15) * Math.PI / 180, x = 48 + 40 * Math.cos(a), y = 44 + 40 * Math.sin(a); return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6" ry="2.7" transform="rotate(${100 + k * 15 + 65} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }).join('');
+    const crown = '<path d="M35 13 32 0l9 6 7-9 7 9 9-6-3 13Z"/>';
+    // [Form, Emblem, Flügel, Krone, Lorbeer]
+    const SPEC = [
+      [coin, chevrons(1)], [coin, chevrons(2)], [cog, chevrons(3)],
+      [shield, star(48, 43, 15)], [shield, star(48, 34, 10) + star(37, 51, 8) + star(59, 51, 8)],
+      [shield, gem, 1], [shield, star(48, 43, 17), 1], [shield, gem, 1, 1], [shield, star(48, 43, 17), 1, 1, 1]
+    ];
+    return (i) => {
+      const [form, sign, w, c, l] = SPEC[i], id = 'medal' + i;
+      return `<svg viewBox="0 -5 96 88" class="medal"><defs><linearGradient id="${id}" x1=".15" y1="0" x2=".7" y2="1"><stop offset="0" style="stop-color:var(--tier-hi)"/><stop offset=".42" style="stop-color:var(--tier)"/><stop offset="1" style="stop-color:var(--tier-2)"/></linearGradient></defs>`
+        + (w ? `<g fill="url(#${id})" stroke="var(--tier-2)" stroke-width=".8">${both(wing)}</g>` : '')
+        + (l ? `<g fill="#7fae5a" stroke="#2f5220" stroke-width=".6">${both(laurel)}</g>` : '')
+        + `<g fill="var(--tier-2)">${form}</g><g fill="url(#${id})" transform="translate(48 44) scale(.9) translate(-48 -44)">${form}</g>`
+        + `<g fill="none" stroke="var(--tier-2)" stroke-opacity=".55" stroke-width="1.4" transform="translate(48 44) scale(.76) translate(-48 -44)">${form}</g>`
+        + `<g fill="#1a1208" fill-opacity=".86">${sign}</g>`
+        + (c ? `<g fill="#f0c95c" stroke="#7a5512" stroke-width="1">${crown}</g>` : '') + '</svg>';
+    };
+  })();
 
   let LANG = 'de';
   try { LANG = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'de'; } catch (e) { /* Standard Deutsch */ }
@@ -62,7 +81,7 @@
   const UI = {
     de: {
       firmValue: 'Firmenwert', trust: 'VR-Vertrauen', value: (x) => `CHF ${x} Mio`,
-      career: 'Karriereleiter', careerSub: 'Vom Praktikum bis zum Chairman', careerNext: (x, r) => `Noch ${x} XP bis ${r}`, careerTop: 'Höchster Rang erreicht', careerHere: 'Du bist hier', careerDone: 'Erreicht', careerLocked: (x) => `Noch ${x} XP`, careerLevel: 'Stufe', careerHow: 'XP gibt es für gelöste Aufgaben, Bosse und die Kaffeepause. Wiederholungen zählen halb.', titleCareer: 'Karriereleiter aufklappen', careerClose: 'Zuklappen',
+      career: 'Karriereleiter', careerSub: 'Vom Praktikum bis zum Chairman', careerNext: (x, r) => `Noch ${x} XP bis ${r}`, careerTop: 'Höchster Rang erreicht', careerHere: 'Du bist hier', careerDone: 'Erreicht', careerLocked: (x) => `Noch ${x} XP`, careerLevel: 'Stufe', careerHow: 'XP gibt es für gelöste Aufgaben, Bosse und die Kaffeepause. Wiederholungen zählen halb. Mit der Story allein kommst du bis Partner, für Chairman brauchst du auch Prüfungsaufgaben und Probeprüfungen.', titleCareer: 'Karriereleiter aufklappen', careerClose: 'Zuklappen',
       titleValue: 'Firmenwert der Haju AG', titleTrust: 'Vertrauen des Verwaltungsrats', titleXp: 'Erfahrungspunkte',
       welcome: (n, r) => `Willkommen zurück, ${n}. Rang: ${r}.`, cont: 'Weiterspielen', chapter: 'Kapitel',
       coffee: 'Kaffeepause', coffeeDue: (n) => `${n} Karte${n > 1 ? 'n' : ''} fällig – kurze Wiederholung`, coffeeFree: 'Gerade nichts fällig – freies Üben möglich',
@@ -121,7 +140,7 @@
     },
     en: {
       firmValue: 'Firm value', trust: 'Board trust', value: (x) => `CHF ${x}m`,
-      career: 'Career ladder', careerSub: 'From intern to chairman', careerNext: (x, r) => `${x} XP to ${r}`, careerTop: 'Highest rank reached', careerHere: 'You are here', careerDone: 'Reached', careerLocked: (x) => `${x} XP to go`, careerLevel: 'Level', careerHow: 'You earn XP for solved tasks, bosses and the coffee break. Replays count half.', titleCareer: 'Open career ladder', careerClose: 'Collapse',
+      career: 'Career ladder', careerSub: 'From intern to chairman', careerNext: (x, r) => `${x} XP to ${r}`, careerTop: 'Highest rank reached', careerHere: 'You are here', careerDone: 'Reached', careerLocked: (x) => `${x} XP to go`, careerLevel: 'Level', careerHow: 'You earn XP for solved tasks, bosses and the coffee break. Replays count half. The story alone takes you up to Partner; Chairman also needs exam problems and mock exams.', titleCareer: 'Open career ladder', careerClose: 'Collapse',
       titleValue: 'Firm value of Haju AG', titleTrust: 'Trust of the board of directors', titleXp: 'Experience points',
       welcome: (n, r) => `Welcome back, ${n}. Rank: ${r}.`, cont: 'Continue', chapter: 'Chapter',
       coffee: 'Coffee break', coffeeDue: (n) => `${n} card${n > 1 ? 's' : ''} due – quick review`, coffeeFree: 'Nothing due right now – free practice available',
@@ -492,7 +511,7 @@
       h('div', { class: 'kpi', title: u('titleValue') }, h('b', {}, u('value', G.f(S.kpi.value, 0))), h('small', {}, u('firmValue'))),
       h('div', { class: 'kpi', title: u('titleTrust') }, h('b', {}, Math.round(S.kpi.trust) + ' %'), h('small', {}, u('trust'))),
       h('button', { class: `kpi kpi-rank tier-${RANK_META[rankIdx(S.kpi.xp)].tier}` + (careerEl ? ' is-open' : ''), title: u(careerEl ? 'careerClose' : 'titleCareer'), 'aria-label': u(careerEl ? 'careerClose' : 'titleCareer'), 'aria-expanded': careerEl ? 'true' : 'false', onclick: karriere },
-        h('span', { class: 'kpi-badge', 'aria-hidden': 'true', html: `<svg viewBox="0 0 48 48" fill="currentColor">${INSIGNIA[rankIdx(S.kpi.xp)]}</svg>` }),
+        h('span', { class: 'kpi-badge', 'aria-hidden': 'true', html: medal(rankIdx(S.kpi.xp)) }),
         h('span', { class: 'kpi-rank-txt' }, h('b', {}, S.kpi.xp + ' XP'), h('small', {}, rank(S.kpi.xp))))
     );
     // Buchungs-Moment: die Zahl, die sich gerade geändert hat, blitzt kurz auf
@@ -518,7 +537,7 @@
       out.push({ k, d, label });
     }
     const after = rank(S.kpi.xp);
-    if (after !== before) toast(u('promo') + after, 'promo');
+    if (after !== before) toast(h('span', { class: 'promo-in tier-' + RANK_META[rankIdx(S.kpi.xp)].tier }, h('span', { 'aria-hidden': 'true', html: medal(rankIdx(S.kpi.xp)) }), u('promo') + after), 'promo');
     save();
     return out;
   }
@@ -607,7 +626,7 @@
         (() => {
           const i = rankIdx(S.kpi.xp), nx = RANKS[i + 1];
           return h('button', { class: 'tile rank-tile tier-' + RANK_META[i].tier, onclick: karriere },
-            toolIcon('ladder'),
+            h('span', { class: 'tool-px', 'aria-hidden': 'true', html: medal(i) }),
             h('span', { class: 't' }, u('career')),
             h('span', { class: 's' }, nx ? `${rankName(i)} · ${u('careerNext', nx[0] - S.kpi.xp, rankName(i + 1))}` : `${rankName(i)} · ${u('careerTop')}`));
         })()
@@ -692,29 +711,30 @@
   function careerBody() {
     const xp = S.kpi.xp, cur = rankIdx(xp), nx = RANKS[cur + 1];
     const pct = nx ? Math.max(0, Math.min(1, (xp - RANKS[cur][0]) / (nx[0] - RANKS[cur][0]))) : 1;
-    const badge = (i) => h('div', { class: 'rank-badge', 'aria-hidden': 'true', html: `<svg viewBox="0 0 48 48" fill="currentColor">${INSIGNIA[i]}</svg>` });
+    const num = (x) => G.f(x, 0);
+    const badge = (i) => h('div', { class: 'rank-badge', 'aria-hidden': 'true', html: medal(i) });
     const row = (r, i) => {
       const m = RANK_META[i], ch = G.chars[m.who] || {};
       const state = i < cur ? 'is-past' : i === cur ? 'is-current' : 'is-locked';
-      const status = i === cur ? u('careerHere') : i < cur ? u('careerDone') : u('careerLocked', r[0] - xp);
-      const grand = ['master', 'grandmaster', 'top500'].includes(m.tier), sparkly = ['diamond', 'master', 'grandmaster', 'top500'].includes(m.tier);
-      return h('li', { class: `rank tier-${m.tier} ${state}` },
-        grand ? h('span', { class: 'aura', 'aria-hidden': 'true' }) : null,
-        sparkly ? h('span', { class: 'sparks', 'aria-hidden': 'true' }, ...Array.from({ length: 7 }, () => h('i'))) : null,
+      return h('li', { class: `rank tier-${m.tier} ${state}`, 'aria-current': i === cur ? 'step' : null },
         badge(i),
         h('div', { class: 'rank-body' },
-          h('div', { class: 'rank-top' }, h('span', { class: 'rank-lvl' }, `${u('careerLevel')} ${i + 1}`), h('span', { class: 'rank-xp' }, `${r[0]} XP`)),
+          h('span', { class: 'rank-lvl' }, `${u('careerLevel')} ${i + 1}`),
           h('h3', { class: 'rank-name' }, rankName(i)),
-          h('p', { class: 'rank-quote' }, `«${T(m.q)}»`, h('span', { class: 'rank-who' }, (G.portraits || {})[m.who] ? h('span', { class: 'mini-portrait', 'aria-hidden': 'true', html: G.portraits[m.who] }) : ' — ', T(ch.name || m.who))),
-          h('span', { class: 'rank-status' }, status)));
+          i > cur ? null : h('p', { class: 'rank-quote' }, `«${T(m.q)}» `, h('span', { class: 'rank-who' }, (G.portraits || {})[m.who] ? h('span', { class: 'mini-portrait', 'aria-hidden': 'true', html: G.portraits[m.who] }) : null, T(ch.name || m.who)))),
+        h('div', { class: 'rank-side' },
+          h('b', { class: 'rank-xp' }, `${num(r[0])} XP`),
+          h('span', { class: 'rank-status' }, i === cur ? u('careerHere') : i < cur ? '✓ ' + u('careerDone') : u('careerLocked', num(r[0] - xp)))));
     };
     return [
       h('div', { class: 'card hero career-head tier-' + RANK_META[cur].tier },
         guillocheEl(false),
         h('p', { class: 'tag' }, u('career')),
-        h('div', { class: 'career-now' }, badge(cur), h('div', {}, h('h1', {}, rankName(cur)), h('p', { class: 'career-xp' }, `${xp} XP`))),
-        h('div', { class: 'career-bar' }, h('i', { style: `width:${(pct * 100).toFixed(1)}%` })),
-        h('p', { class: 'muted' }, nx ? u('careerNext', nx[0] - xp, rankName(cur + 1)) : u('careerTop'))),
+        h('div', { class: 'career-now' }, badge(cur), h('div', {}, h('h1', {}, rankName(cur)), h('p', { class: 'career-xp' }, `${num(xp)} XP`))),
+        h('div', { class: 'career-track' + (nx ? ' tier-' + RANK_META[cur + 1].tier : '') },
+          h('div', { class: 'career-bar' }, h('i', { style: `width:${(pct * 100).toFixed(1)}%` })),
+          nx ? badge(cur + 1) : null),
+        h('p', { class: 'muted' }, nx ? u('careerNext', num(nx[0] - xp), rankName(cur + 1)) : u('careerTop'))),
       h('div', { class: 'section-title' }, u('careerSub')),
       h('ol', { class: 'ladder' }, ...RANKS.map(row).reverse()),
       h('p', { class: 'muted career-how' }, u('careerHow'))

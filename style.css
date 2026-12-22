@@ -505,149 +505,6 @@ h3 { font-size: 20px; }
 /* ---------- Karriereleiter ---------- */
 .kpi-rank { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-align: right; touch-action: manipulation; }
 .kpi-rank small { text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px; }
-.tier-intern { --tier: #8f8a7e; }
-.tier-junior { --tier: #5b80a8; }
-.tier-senior { --tier: #3f8a79; }
-.tier-probe  { --tier: #b08a50; }
-.tier-cfo    { --tier: #d6b25e; }
-.tier-legend { --tier: #c9cfe6; }
-.rank-tile { border-left: 3px solid var(--tier); }
-.rank-tile.tier-cfo { box-shadow: 0 0 0 1px color-mix(in srgb, #d6b25e 40%, transparent), 0 8px 26px -14px #d6b25e; }
-
-.rank-badge {
-  flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%;
-  color: var(--tier); background: color-mix(in srgb, var(--tier) 12%, var(--surface));
-  border: 1.5px solid color-mix(in srgb, var(--tier) 70%, transparent);
-}
-.rank-badge svg { width: 28px; height: 28px; display: block; }
-
-.career-head .career-now { display: flex; align-items: center; gap: 16px; margin: 6px 0 18px; }
-.career-head .rank-badge { width: 64px; height: 64px; background: color-mix(in srgb, var(--tier) 16%, var(--bar)); }
-.career-head .rank-badge svg { width: 34px; height: 34px; }
-.career-head h1 { margin: 0; }
-.career-xp { margin: 4px 0 0; font: 500 14px/1.3 var(--font-figure); color: color-mix(in srgb, var(--on-bar) 75%, transparent); font-variant-numeric: tabular-nums; }
-.career-bar { height: 3px; background: color-mix(in srgb, var(--on-bar) 14%, transparent); margin-bottom: 10px; }
-.career-bar > i { display: block; height: 100%; background: var(--tier); box-shadow: 0 0 10px var(--tier); }
-.career-head.tier-cfo { border-top-color: #d6b25e; box-shadow: 0 0 0 1px #d6b25e55, 0 16px 50px -18px #d6b25e; }
-.career-head.tier-cfo h1 { color: #f3dfa6; }
-.career-head.tier-cfo .rank-badge, .career-head.tier-legend .rank-badge { box-shadow: 0 0 22px color-mix(in srgb, var(--tier) 60%, transparent); }
-.career-how { font-size: 14px; margin-top: 18px; }
-
-.ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; position: relative; }
-.ladder::before {
-  content: ""; position: absolute; left: 44px; top: 40px; bottom: 40px; width: 2px;
-  background: linear-gradient(#c9cfe6, #d6b25e 22%, #b08a50 40%, #3f8a79 60%, #5b80a8 78%, #8f8a7e);
-}
-.rank {
-  position: relative; display: flex; gap: 16px; align-items: flex-start;
-  background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--tier);
-  border-radius: var(--radius); padding: 16px 18px 16px 15px;
-}
-.rank-body { min-width: 0; flex: 1; }
-.rank-top { display: flex; justify-content: space-between; gap: 10px; font: 600 11px/1.4 var(--font-display); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-.rank-xp { font-family: var(--font-figure); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
-.rank-name { font: 600 25px/1.15 var(--font-head); margin: 2px 0 6px; color: var(--text); }
-.rank-quote { margin: 0 0 10px; font: italic 400 15.5px/1.5 var(--font-read); color: var(--muted); }
-.rank-who { font-style: normal; font-size: 13px; white-space: nowrap; }
-.rank-status {
-  display: inline-block; font: 600 10.5px/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase;
-  padding: 6px 9px; border: 1px solid color-mix(in srgb, var(--tier) 60%, transparent); color: var(--tier); border-radius: 2px;
-}
-.rank.is-past .rank-status { color: var(--good); border-color: color-mix(in srgb, var(--good) 50%, transparent); }
-.rank.is-current { box-shadow: 0 0 0 1px var(--tier), 0 10px 30px -18px var(--tier); }
-.rank.is-current .rank-status { background: var(--tier); color: #0b0904; border-color: var(--tier); }
-.rank.is-current .rank-badge { animation: rank-pulse 2.4s ease-in-out infinite; }
-.rank.is-locked:not(.tier-cfo):not(.tier-legend) .rank-badge,
-.rank.is-locked:not(.tier-cfo):not(.tier-legend) .rank-name { opacity: .55; }
-
-/* CFO: Gold, Strahlenkranz, Funken */
-.rank.tier-cfo, .rank.tier-legend { overflow: hidden; isolation: isolate; padding: 26px 20px 24px 17px; }
-.rank.tier-cfo {
-  border: 1px solid #b8913f; border-left: 3px solid #e6c56f;
-  background: radial-gradient(130% 150% at 8% 0%, #4a3510 0%, #1d1507 42%, #0b0904 100%);
-  box-shadow: inset 0 0 0 1px #d6b25e2e, 0 0 30px -4px #d6b25e66, 0 22px 60px -22px #d6b25e;
-}
-.rank.tier-legend {
-  border: 1px solid #7d86ad; border-left: 3px solid #dfe4f5;
-  background: radial-gradient(120% 140% at 10% 0%, #2c2650 0%, #13112a 45%, #08080f 100%);
-  box-shadow: inset 0 0 0 1px #c9cfe62a, 0 0 28px -6px #9aa5d866, 0 22px 60px -24px #8f86d8;
-}
-.rank.tier-cfo .rank-top, .rank.tier-cfo .rank-quote { color: #d9c492; }
-.rank.tier-legend .rank-top, .rank.tier-legend .rank-quote { color: #b8bdd6; }
-.rank.tier-cfo .rank-badge, .rank.tier-legend .rank-badge {
-  width: 64px; height: 64px; color: #1a1205; border: 0;
-  background: radial-gradient(circle at 35% 30%, #fff4cc, #e6c56f 45%, #a87a28 100%);
-  box-shadow: 0 0 0 2px #0b090499, 0 0 0 3px #e6c56f, 0 0 28px 4px #d6b25e88;
-}
-.rank.tier-legend .rank-badge {
-  color: #15132a; background: radial-gradient(circle at 35% 30%, #ffffff, #d9def0 45%, #8e95bd 100%);
-  box-shadow: 0 0 0 2px #08080f99, 0 0 0 3px #dfe4f5, 0 0 28px 4px #b3b9e888;
-}
-.rank.tier-cfo .rank-badge svg, .rank.tier-legend .rank-badge svg { width: 36px; height: 36px; }
-.ladder .rank.tier-cfo .rank-badge, .ladder .rank.tier-legend .rank-badge { margin-left: -6px; }
-.rank.tier-cfo .rank-name, .rank.tier-legend .rank-name {
-  font-size: 34px; letter-spacing: .02em;
-  background: linear-gradient(100deg, #a87a28 15%, #fff3c4 38%, #e6c56f 52%, #a87a28 80%) 0 0 / 250% 100%;
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: rank-shimmer 5s linear infinite;
-}
-.rank.tier-legend .rank-name { background-image: linear-gradient(100deg, #8e95bd 15%, #ffffff 38%, #cdb8ff 52%, #8e95bd 80%); }
-.rank.tier-cfo .rank-status { color: #f3dfa6; border-color: #d6b25e99; }
-.rank.tier-legend .rank-status { color: #e6e9f7; border-color: #c9cfe699; }
-.rank.tier-cfo.is-current .rank-status, .rank.tier-legend.is-current .rank-status { color: #0b0904; }
-
-.rank .aura {
-  position: absolute; z-index: -1; width: 640px; height: 640px; left: calc(50px - 320px); top: calc(56px - 320px);
-  background: repeating-conic-gradient(from 0deg, #ffd77a2e 0 5deg, transparent 5deg 15deg);
-  -webkit-mask: radial-gradient(circle, #000 0 10%, transparent 58%); mask: radial-gradient(circle, #000 0 10%, transparent 58%);
-  animation: rank-spin 48s linear infinite;
-}
-.rank.tier-legend .aura { background: repeating-conic-gradient(from 0deg, #d9def02a 0 4deg, transparent 4deg 12deg, #cdb8ff1f 12deg 15deg, transparent 15deg 22deg); animation-direction: reverse; }
-.rank .sparks { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.rank .sparks i {
-  position: absolute; bottom: -6px; width: 3px; height: 3px; border-radius: 50%;
-  background: #ffe9a8; box-shadow: 0 0 6px 1px #ffd77a; opacity: 0;
-  animation: rank-rise 5.5s linear infinite;
-}
-.rank.tier-legend .sparks i { background: #fff; box-shadow: 0 0 6px 1px #cdb8ff; }
-.rank .sparks i:nth-child(1) { left: 12%; animation-delay: 0s; }
-.rank .sparks i:nth-child(2) { left: 27%; animation-delay: 2.1s; animation-duration: 6.5s; }
-.rank .sparks i:nth-child(3) { left: 41%; animation-delay: 4.0s; }
-.rank .sparks i:nth-child(4) { left: 56%; animation-delay: 1.2s; animation-duration: 7s; }
-.rank .sparks i:nth-child(5) { left: 69%; animation-delay: 3.3s; }
-.rank .sparks i:nth-child(6) { left: 82%; animation-delay: .6s; animation-duration: 6s; }
-.rank .sparks i:nth-child(7) { left: 93%; animation-delay: 4.7s; }
-.rank.is-locked .aura { opacity: .55; }
-.rank.is-locked .sparks { opacity: .5; }
-
-@keyframes rank-spin { to { transform: rotate(1turn); } }
-@keyframes rank-shimmer { to { background-position: -250% 0; } }
-@keyframes rank-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tier) 0%, transparent); } 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--tier) 22%, transparent); } }
-@keyframes rank-rise {
-  0% { transform: translateY(0); opacity: 0; }
-  15% { opacity: .9; }
-  100% { transform: translateY(-150px); opacity: 0; }
-}
-@media (max-width: 420px) {
-  .rank { gap: 12px; padding: 14px 14px 14px 12px; }
-  .rank.tier-cfo .rank-name, .rank.tier-legend .rank-name { font-size: 29px; }
-  .ladder::before { left: 41px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rank .aura, .rank .sparks i, .rank.is-current .rank-badge, .rank.tier-cfo .rank-name, .rank.tier-legend .rank-name { animation: none; }
-  .rank .sparks { display: none; }
-}
-/* CFO trägt die stärkste Aura der Leiter */
-.rank.tier-cfo { box-shadow: inset 0 0 0 1px #d6b25e3a, 0 0 44px -2px #d6b25e80, 0 26px 70px -20px #e6c56f; }
-.rank.tier-cfo .aura { background: repeating-conic-gradient(from 0deg, #ffd77a42 0 5deg, transparent 5deg 15deg); -webkit-mask: radial-gradient(circle, #000 0 14%, transparent 64%); mask: radial-gradient(circle, #000 0 14%, transparent 64%); }
-.rank.tier-cfo .rank-badge { animation: rank-glow 3.2s ease-in-out infinite; }
-.rank.tier-cfo .rank-name { font-size: 40px; }
-.career-head.tier-cfo .rank-badge, .career-head.tier-legend .rank-badge { color: #1a1205; border: 0; background: radial-gradient(circle at 35% 30%, #fff4cc, #e6c56f 45%, #a87a28 100%); }
-.career-head.tier-legend .rank-badge { color: #15132a; background: radial-gradient(circle at 35% 30%, #fff, #d9def0 45%, #8e95bd 100%); }
-@keyframes rank-glow { 0%, 100% { box-shadow: 0 0 0 2px #0b090499, 0 0 0 3px #e6c56f, 0 0 24px 2px #d6b25e88; } 50% { box-shadow: 0 0 0 2px #0b090499, 0 0 0 3px #fff0bd, 0 0 40px 10px #e6c56fb0; } }
-@media (max-width: 420px) { .rank.tier-cfo .rank-name { font-size: 34px; } }
-@media (prefers-reduced-motion: reduce) { .rank.tier-cfo .rank-badge { animation: none; } }
-
 /* ---------- Durchblättern (abgeschlossene Szenen) ---------- */
 .scene-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
 .mode-tile .t { font: 600 21px/1.2 var(--font-head); margin-bottom: 4px; }
@@ -792,7 +649,6 @@ h1, h2, h3 { font-feature-settings: "lnum" 1; }
 .hero .rich { max-width: 52ch; }
 .card.career-head { padding: 34px 32px 28px; }
 .career-head h1 { font-size: clamp(36px, 7vw, 52px); margin: 0; }
-.career-head .guilloche { opacity: .4; }
 
 /* Schnellzugriff: eine Leiste mit Haarlinien statt drei Kärtchen */
 .quick { gap: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; box-shadow: var(--shadow-1); overflow: hidden; }
@@ -804,8 +660,7 @@ h1, h2, h3 { font-feature-settings: "lnum" 1; }
 .quick .tile .t { font: 600 21px/1.15 var(--font-head); margin-bottom: 3px; }
 .quick .tile .s { font-size: 13.5px; line-height: 1.4; }
 .quick .tile:focus-visible { outline-offset: -3px; }
-.rank-tile, .rank-tile.tier-cfo { border-left: 1px solid var(--border); box-shadow: none; }
-.quick .rank-tile .q-icon { color: var(--tier); }
+.rank-tile { border-left: 1px solid var(--border); box-shadow: none; }
 @media (hover: hover) and (pointer: fine) { .quick .tile:hover:not(:disabled) { background: var(--surface-2); border-color: var(--border); } }
 @media (max-width: 640px) {
   .quick { grid-template-columns: 1fr; }
@@ -931,8 +786,6 @@ h1, h2, h3 { font-feature-settings: "lnum" 1; }
 .toast { background: var(--bar); color: var(--on-bar); border-top: 1px solid var(--bronze-on-bar); border-radius: 3px; box-shadow: var(--shadow-2); padding: 11px 16px; }
 .var-tip { border-left: 0; border-top: 2px solid var(--bronze-on-bar); }
 .var-tip .var-sym { color: var(--bronze-on-bar); }
-.rank { border-left-width: 1px; }
-.rank.tier-cfo, .rank.tier-legend { border-left-width: 1px; }
 .drawer { box-shadow: -24px 0 60px -20px rgba(0, 0, 0, .45); }
 .formula { box-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -1021,11 +874,8 @@ strong, b { font-weight: 600; }
 
 /* Karriere-Kopf im Aufklapper */
 .career-panel .card.hero { background: var(--bar); border: 0; text-align: left; }
-.career-head .guilloche { color: #fff; opacity: .2; }
 .career-head h1 { font-weight: 300; }
-.career-xp { font: 500 15px/1.3 var(--font-figure); color: rgba(255, 255, 255, .85); }
 .career-head .muted { color: rgba(255, 255, 255, .85); }
-.career-bar > i { box-shadow: none; }
 
 /* Rubriken: zentriert, Versalien, weit gesperrt */
 .section-title { font: 300 21px/1.3 var(--font-head); text-transform: uppercase; letter-spacing: .13em; text-align: center; color: var(--text); margin: 64px 0 26px; padding: 0; border: 0; }
@@ -1036,7 +886,6 @@ strong, b { font-weight: 600; }
 #app > .card.hero + .quick { margin-top: 28px; }
 .quick .tile, .rank-tile, .quick .tile:first-child { background: var(--surface); border: 0; padding: 22px 18px 24px 22px; }
 .quick .q-icon { position: static; display: block; width: 24px; height: 24px; margin-bottom: 12px; color: var(--text); }
-.quick .rank-tile .q-icon { color: var(--text); }
 .q-icon svg { stroke-width: 1.1; }
 .quick .tile .t { font: 400 20px/1.2 var(--font-head); margin-bottom: 6px; }
 .quick .tile .s { font-size: 14px; line-height: 1.5; color: var(--muted); }
@@ -1118,9 +967,6 @@ strong, b { font-weight: 600; }
 .gloss dt { color: var(--text); font-family: var(--font-display); }
 .var-tip { background: var(--accent); color: var(--on-accent); border: 0; }
 .var-tip .var-sym { color: inherit; font: 600 15px/1.3 var(--font-display); font-style: normal; }
-.rank-name { font: 300 26px/1.15 var(--font-head); }
-.rank-quote { font: 400 15px/1.5 var(--font-read); font-style: normal; }
-.rank-top, .rank-status { font-family: var(--font-display); }
 .ask-avatar { font: 500 11px/1 var(--font-display); font-style: normal; }
 .career-bar-top { background: var(--bg); }
 .career-panel { box-shadow: none; }
@@ -1146,7 +992,6 @@ body { background: radial-gradient(1100px 460px at 50% -60px, var(--glow), trans
 #app > .card.hero > .rich { color: color-mix(in srgb, var(--on-bar) 90%, transparent); }
 #app > .card.hero .guilloche, .career-head .guilloche { color: var(--bronze-on-bar); opacity: .62; }
 .hero input { border-color: color-mix(in srgb, var(--bronze-on-bar) 70%, transparent) !important; }
-.career-panel .card.hero { background: radial-gradient(90% 150% at 90% 50%, color-mix(in srgb, var(--bronze-on-bar) 14%, var(--bar)), var(--bar) 70%); border-top: 1px solid var(--bronze-on-bar); }
 .career-xp, .career-head .muted { color: color-mix(in srgb, var(--on-bar) 80%, transparent); }
 
 /* Flächen: weisses Papier mit Haarlinie und weicher Tiefe */
@@ -1374,9 +1219,8 @@ body.reel-mode main { padding-top: 14px; padding-bottom: 0; }
 .onion-panel, .onion-card { min-width: 0; }
 
 /* ==========================================================================
-   Ränge: Investmentbanking-Titel in Liga-Farben.
-   Bronze und Silber matt, Gold und Platin schimmern, Smaragd und Diamant leuchten,
-   Master, Grandmaster und Top 500 bekommen Strahlenkranz, Funken und dunklen Grund.
+   Ränge: Investmentbanking-Titel in Liga-Farben. Die Farbe steckt in der Medaille
+   (medal() in engine.js), die Leiter selbst bleibt eine ruhige Tabelle in Marine und Papier.
    ========================================================================== */
 .tier-bronze      { --tier: #c27c47; --tier-2: #6e3f1d; --tier-hi: #f3c9a3; }
 .tier-silver      { --tier: #c4ccd6; --tier-2: #6f7a89; --tier-hi: #ffffff; }
@@ -1387,117 +1231,64 @@ body.reel-mode main { padding-top: 14px; padding-bottom: 0; }
 .tier-master      { --tier: #ff9b40; --tier-2: #b53b0a; --tier-hi: #ffe2b8; }
 .tier-grandmaster { --tier: #c79eff; --tier-2: #5f32c4; --tier-hi: #f3e9ff; }
 .tier-top500      { --tier: #ffd76a; --tier-2: #b52f6b; --tier-hi: #fff6d6; }
+.medal { display: block; width: 100%; height: auto; overflow: visible; }
 
-/* Abzeichen: Metall-Medaille in der Farbe der Stufe */
-.rank .rank-badge, .career-head .rank-badge, .rank.tier-cfo .rank-badge, .rank.tier-legend .rank-badge {
-  color: rgba(20, 14, 6, .82); border: 0;
-  background: radial-gradient(circle at 34% 28%, var(--tier-hi), var(--tier) 46%, var(--tier-2) 100%);
-  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px color-mix(in srgb, var(--tier) 75%, transparent), 0 6px 14px -6px rgba(0, 0, 0, .5);
-}
-.career-head .rank-badge { box-shadow: 0 0 0 2px var(--bar), 0 0 0 3px var(--tier), 0 0 24px -2px color-mix(in srgb, var(--tier) 60%, transparent); }
-.rank { border-left-width: 1px; }
-.rank-status { border-color: color-mix(in srgb, var(--tier) 70%, transparent); color: color-mix(in srgb, var(--tier-2) 70%, var(--text)); }
-.rank.is-current { box-shadow: 0 0 0 1px var(--tier), 0 12px 30px -16px var(--tier); }
-.rank.is-current .rank-status { background: var(--tier); color: #140e06; border-color: var(--tier); }
-.career-bar > i { background: linear-gradient(90deg, var(--tier-2), var(--tier), var(--tier-hi)); }
-.ladder::before { background: linear-gradient(#ffd76a, #c79eff 13%, #ff9b40 25%, #7fb2ff 38%, #34d399 50%, #9fe0e4 62%, #ebbd4c 75%, #c4ccd6 87%, #c27c47); }
+/* Kopf: Rang, XP und Weg zur nächsten Medaille */
+.career-head.card.hero { border-top: 2px solid var(--tier); background: radial-gradient(70% 130% at 12% 40%, color-mix(in srgb, var(--tier) 20%, var(--bar)), var(--bar) 72%); }
+.career-head .guilloche { color: var(--tier); opacity: .35; }
+.card.hero.career-head h1 { margin: 0; color: var(--on-bar); font-size: clamp(30px, 6vw, 48px); }
+.career-now { display: flex; align-items: center; gap: 22px; margin: 6px 0 20px; }
+.career-now .rank-badge { width: 116px; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .45)); }
+.career-xp { margin: 4px 0 0; font: 500 17px/1.3 var(--font-figure); font-variant-numeric: tabular-nums; }
+.career-track { display: flex; align-items: center; gap: 14px; position: relative; }
+.career-track .rank-badge { width: 44px; }
+.career-bar { flex: 1; height: 8px; background: color-mix(in srgb, var(--on-bar) 16%, var(--bar)); }
+.career-bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--bronze-on-bar), var(--tier)); transform-origin: left; animation: career-fill 700ms var(--ease-out) both; }
+@keyframes career-fill { from { transform: scaleX(0); } }
+.career-how { font-size: 14px; margin-top: 18px; }
 
-/* Gold und Platin: Schimmer im Namen */
-.rank.tier-gold .rank-name, .rank.tier-platinum .rank-name, .rank.tier-emerald .rank-name, .rank.tier-diamond .rank-name {
-  background: linear-gradient(100deg, var(--tier-2) 15%, var(--tier-hi) 38%, var(--tier) 52%, var(--tier-2) 80%) 0 0 / 250% 100%;
-  -webkit-background-clip: text; background-clip: text; color: transparent; animation: rank-shimmer 6s linear infinite;
-}
-.rank.tier-platinum .rank-name { animation-duration: 5s; }
+/* Leiter */
+.ladder { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-1); }
+.rank { position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 12px 22px 12px 18px; }
+.rank + .rank { border-top: 1px solid var(--border); }
+.rank-badge { flex: none; }
+.rank-lvl { font: 500 11.5px/1.4 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.rank-name { margin: 0; font: 300 24px/1.2 var(--font-head); color: var(--text); }
+.rank-quote { margin: 5px 0 0; font: 400 14.5px/1.5 var(--font-read); color: var(--muted); }
+.rank-who { font-size: 13px; white-space: nowrap; }
+.rank-side { text-align: right; font-variant-numeric: tabular-nums; }
+.rank-xp { display: block; font: 500 17px/1.3 var(--font-figure); color: var(--text); }
+.rank-status { font: 400 13px/1.4 var(--font-read); color: var(--muted); }
+.rank.is-past .rank-status { color: var(--good); }
+.rank.is-locked .rank-badge { filter: saturate(.45) brightness(.82); }
+.rank.is-locked:is(.tier-master, .tier-grandmaster, .tier-top500) .rank-badge { filter: none; }
+.rank.is-current { padding-block: 20px; background: linear-gradient(90deg, color-mix(in srgb, var(--tier) 22%, var(--surface)), var(--surface) 75%); box-shadow: inset 4px 0 0 var(--tier); }
+.rank.is-current .rank-name { font-size: 30px; }
+.rank.is-current .rank-quote { color: var(--text); }
+.rank.is-current .rank-status { display: inline-block; margin-top: 4px; padding: 4px 9px; background: var(--tier); color: #140e06; font-weight: 600; }
 
-/* Smaragd und Diamant: Leuchten */
-.rank.tier-emerald, .rank.tier-diamond { box-shadow: 0 0 0 1px color-mix(in srgb, var(--tier) 55%, transparent), 0 0 28px -8px var(--tier); }
-.rank.tier-emerald .rank-badge, .rank.tier-diamond .rank-badge { animation: tier-glow 3s ease-in-out infinite; }
-.rank.tier-diamond { overflow: hidden; isolation: isolate; }
-@keyframes tier-glow { 0%, 100% { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--tier), 0 0 14px 0 color-mix(in srgb, var(--tier) 45%, transparent); } 50% { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--tier-hi), 0 0 28px 6px color-mix(in srgb, var(--tier) 65%, transparent); } }
-
-/* Master, Grandmaster, Top 500: dunkler Grund, Strahlenkranz, Funken */
-.rank.tier-master, .rank.tier-grandmaster, .rank.tier-top500 {
-  overflow: hidden; isolation: isolate; padding: 26px 20px 24px 17px; border: 1px solid color-mix(in srgb, var(--tier) 70%, #000);
-  background: radial-gradient(130% 150% at 8% 0%, color-mix(in srgb, var(--tier-2) 70%, #000) 0%, color-mix(in srgb, var(--tier-2) 25%, #07060c) 45%, #07060c 100%);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tier) 25%, transparent), 0 0 38px -6px color-mix(in srgb, var(--tier) 70%, transparent), 0 24px 60px -24px var(--tier);
-}
-.rank.tier-master .rank-top, .rank.tier-master .rank-quote, .rank.tier-grandmaster .rank-top, .rank.tier-grandmaster .rank-quote, .rank.tier-top500 .rank-top, .rank.tier-top500 .rank-quote { color: color-mix(in srgb, var(--tier-hi) 78%, transparent); }
-.rank.tier-master .rank-status, .rank.tier-grandmaster .rank-status, .rank.tier-top500 .rank-status { color: var(--tier-hi); border-color: color-mix(in srgb, var(--tier) 70%, transparent); }
-.rank.tier-master.is-current .rank-status, .rank.tier-grandmaster.is-current .rank-status, .rank.tier-top500.is-current .rank-status { color: #140e06; }
-.rank.tier-master .rank-badge, .rank.tier-grandmaster .rank-badge, .rank.tier-top500 .rank-badge {
-  width: 64px; height: 64px; margin-left: -6px;
-  box-shadow: 0 0 0 2px #07060c99, 0 0 0 3px var(--tier), 0 0 28px 4px color-mix(in srgb, var(--tier) 60%, transparent);
-  animation: tier-glow-dark 3.2s ease-in-out infinite;
-}
-.rank.tier-master .rank-badge svg, .rank.tier-grandmaster .rank-badge svg, .rank.tier-top500 .rank-badge svg { width: 36px; height: 36px; }
-@keyframes tier-glow-dark { 0%, 100% { box-shadow: 0 0 0 2px #07060c99, 0 0 0 3px var(--tier), 0 0 22px 2px color-mix(in srgb, var(--tier) 55%, transparent); } 50% { box-shadow: 0 0 0 2px #07060c99, 0 0 0 3px var(--tier-hi), 0 0 42px 10px color-mix(in srgb, var(--tier) 75%, transparent); } }
-.rank.tier-master .rank-name, .rank.tier-grandmaster .rank-name, .rank.tier-top500 .rank-name {
-  font-size: 32px; letter-spacing: .01em;
-  background: linear-gradient(100deg, var(--tier) 15%, var(--tier-hi) 38%, var(--tier) 55%, color-mix(in srgb, var(--tier) 60%, var(--tier-2)) 80%) 0 0 / 250% 100%;
-  -webkit-background-clip: text; background-clip: text; color: transparent; animation: rank-shimmer 4.5s linear infinite;
-}
-.rank.tier-master .aura, .rank.tier-grandmaster .aura, .rank.tier-top500 .aura { background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--tier) 30%, transparent) 0 5deg, transparent 5deg 15deg); }
-.rank.tier-grandmaster .aura { animation-direction: reverse; }
-.rank.tier-diamond .sparks i, .rank.tier-master .sparks i, .rank.tier-grandmaster .sparks i, .rank.tier-top500 .sparks i { background: var(--tier-hi); box-shadow: 0 0 6px 1px var(--tier); }
-.rank.tier-diamond .sparks i { animation-duration: 7s; }
-
-/* Top 500: umlaufender Regenbogenrand und Gold-zu-Magenta im Namen */
-.rank.tier-top500 { border-color: transparent; }
-.rank.tier-top500::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; padding: 1.5px; border-radius: inherit; pointer-events: none;
-  background: conic-gradient(from var(--spin, 0deg), #ffd76a, #ff6aa8, #b48cff, #6fd3ff, #7dffb2, #ffd76a);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: top500-spin 6s linear infinite;
-}
-@property --spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@keyframes top500-spin { to { --spin: 360deg; } }
-.rank.tier-top500 .rank-name { background-image: linear-gradient(100deg, #ffd76a 10%, #fff6d6 30%, #ff8fbf 50%, #c79eff 68%, #ffd76a 90%); }
-.rank.tier-top500 .rank-badge { background: radial-gradient(circle at 34% 28%, #fff6d6, #ffd76a 42%, #e0507f 78%, #5f32c4 100%); }
-
-/* Gesperrte Stufen: matt, die drei Spitzenränge bleiben sichtbar als Anreiz */
-.rank.is-locked .rank-badge, .rank.is-locked .rank-name { opacity: .55; }
-.rank.is-locked.tier-master .rank-badge, .rank.is-locked.tier-master .rank-name,
-.rank.is-locked.tier-grandmaster .rank-badge, .rank.is-locked.tier-grandmaster .rank-name,
-.rank.is-locked.tier-top500 .rank-badge, .rank.is-locked.tier-top500 .rank-name { opacity: .85; }
-
-/* Karriere-Kopf und Kachel */
-.career-head.card.hero { border-top: 1px solid var(--tier); }
-.career-head h1 { color: var(--on-bar); }
-.career-head.tier-master h1, .career-head.tier-grandmaster h1, .career-head.tier-top500 h1, .career-head.tier-diamond h1, .career-head.tier-emerald h1, .career-head.tier-gold h1, .career-head.tier-platinum h1 {
-  background: linear-gradient(100deg, var(--tier) 15%, var(--tier-hi) 40%, var(--tier) 60%) 0 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: rank-shimmer 6s linear infinite;
-}
-.quick .rank-tile .q-icon { color: var(--tier); }
-@media (max-width: 420px) { .rank.tier-master .rank-name, .rank.tier-grandmaster .rank-name, .rank.tier-top500 .rank-name { font-size: 27px; } }
-@media (prefers-reduced-motion: reduce) {
-  .rank .rank-name, .career-head h1, .rank .rank-badge, .rank.tier-top500::before { animation: none !important; }
-}
-.career-head .guilloche { color: var(--tier); opacity: .45; }
-
-/* Rangabzeichen in der Kopfzeile */
-.kpi-rank { display: flex; align-items: center; gap: 9px; }
+/* Kopfzeile, Kachel, Beförderung */
+.kpi.kpi-rank { display: flex; flex-direction: row; align-items: center; gap: 9px; }
 .kpi-rank-txt { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; }
-.kpi-badge {
-  flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%;
-  color: rgba(20, 14, 6, .85);
-  background: radial-gradient(circle at 34% 28%, var(--tier-hi), var(--tier) 48%, var(--tier-2) 100%);
-  box-shadow: 0 0 0 1.5px var(--bar), 0 0 0 2.5px color-mix(in srgb, var(--tier) 80%, transparent), 0 0 12px -2px color-mix(in srgb, var(--tier) 55%, transparent);
-}
-.kpi-badge svg { width: 19px; height: 19px; display: block; }
-.kpi-rank.tier-top500 .kpi-badge { background: radial-gradient(circle at 34% 28%, #fff6d6, #ffd76a 42%, #e0507f 78%, #5f32c4 100%); }
-.kpi-rank.tier-master .kpi-badge, .kpi-rank.tier-grandmaster .kpi-badge, .kpi-rank.tier-top500 .kpi-badge { animation: kpi-badge-glow 6s ease-in-out infinite; }
-@keyframes kpi-badge-glow { 0%, 100% { box-shadow: 0 0 0 1.5px var(--bar), 0 0 0 2.5px var(--tier), 0 0 10px -2px var(--tier); } 50% { box-shadow: 0 0 0 1.5px var(--bar), 0 0 0 2.5px var(--tier-hi), 0 0 18px 1px var(--tier); } }
+.kpi-badge { flex: none; width: 40px; transition: transform 200ms var(--ease-out); }
 .kpi-badge.promoted { animation: kpi-promo 1.4s cubic-bezier(.2, .9, .3, 1.2) both; }
-@keyframes kpi-promo { 0% { transform: scale(.4) rotate(-30deg); } 45% { transform: scale(1.35) rotate(6deg); box-shadow: 0 0 0 1.5px var(--bar), 0 0 0 2.5px var(--tier-hi), 0 0 26px 6px var(--tier); } 100% { transform: none; } }
+@keyframes kpi-promo { 0% { transform: scale(.4) rotate(-30deg); } 45% { transform: scale(1.35) rotate(6deg); } 100% { transform: none; } }
+.promo-in { display: flex; align-items: center; gap: 16px; }
+.promo-in > span { flex: none; width: 74px; }
 @media (hover: hover) and (pointer: fine) { .kpi-rank:hover .kpi-badge { transform: scale(1.08); } }
-.kpi-badge { transition: transform 200ms var(--ease-out); }
-@media (max-width: 600px) { .kpi-rank { gap: 6px; } .kpi-badge { width: 24px; height: 24px; } .kpi-badge svg { width: 15px; height: 15px; } }
-@media (max-width: 380px) { .kpi-badge { width: 22px; height: 22px; } .kpi-rank-txt small { max-width: 92px; overflow: hidden; text-overflow: ellipsis; } }
-
-/* Namens-Schimmer deutlich ruhiger */
-.rank .rank-name, .career-head h1 { animation-duration: 16s !important; }
-.rank.tier-master .rank-name, .rank.tier-grandmaster .rank-name, .rank.tier-top500 .rank-name { animation-duration: 13s !important; }
-@media (prefers-reduced-motion: reduce) { .kpi-badge { animation: none !important; } }
-.kpi.kpi-rank { flex-direction: row; align-items: center; }
+@media (max-width: 600px) {
+  .kpi.kpi-rank { gap: 6px; }
+  .kpi-badge { width: 30px; }
+  .career-now { gap: 14px; }
+  .career-now .rank-badge { width: 84px; }
+  .rank { grid-template-columns: 54px minmax(0, 1fr) auto; gap: 12px; padding: 11px 14px 11px 12px; }
+  .rank-name { font-size: 19px; }
+  .rank.is-current .rank-name { font-size: 23px; }
+  .rank-xp { font-size: 15px; }
+}
+/* Handy: nur die Medaille, sonst läuft die Kopfzeile links aus dem Bild */
+@media (max-width: 480px) { #kpis { align-items: center; } #top .kpi, #top .kpi-rank { padding: 0 4px 0 6px; } #top .kpi small { letter-spacing: 0; } .kpi-rank-txt { display: none; } .kpi-badge { width: 36px; } .kpi.kpi-rank { min-height: 40px; } }
+@media (prefers-reduced-motion: reduce) { .kpi-badge, .career-bar > i { animation: none !important; } }
 
 /* ==========================================================================
    Reels: Kapitel-Chips mit gleitender Markierung
