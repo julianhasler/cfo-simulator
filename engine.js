@@ -31,8 +31,8 @@
   const BOX_DAYS = [0, 0, 1, 3, 7, 16];
   // Karriereleiter wie im Investmentbanking; Farben und Medaillen steigen von Bronze bis Top 500.
   // Ein Durchgang bringt höchstens ~3750 XP (Story), 330 (Nebenquests), 1400 (Prüfungsaufgaben), 520 (Probeprüfungen):
-  // Partner geht fast nur mit der Story, Chairman braucht auch die Prüfungsaufgaben.
-  const RANKS = [[0, 'Praktikant/in', 'Intern'], [100, 'Analyst', 'Analyst'], [300, 'Associate', 'Associate'], [650, 'Vice President', 'Vice President'], [1100, 'Director', 'Director'], [1700, 'Managing Director', 'Managing Director'], [2400, 'Group Head', 'Group Head'], [3300, 'Partner', 'Partner'], [4500, 'Chairman', 'Chairman']];
+  // Partner geht mit der Story, Chairman braucht etwas mehr als eine perfekte Story.
+  const RANKS = [[0, 'Praktikant/in', 'Intern'], [100, 'Analyst', 'Analyst'], [300, 'Associate', 'Associate'], [650, 'Vice President', 'Vice President'], [1100, 'Director', 'Director'], [1700, 'Managing Director', 'Managing Director'], [2200, 'Group Head', 'Group Head'], [2900, 'Partner', 'Partner'], [3900, 'Chairman', 'Chairman']];
   const RANK_META = [
     { tier: 'bronze', who: 'dieter', q: { de: 'There is no free lunch. Aber der Kaffee ist gratis, also hol schon mal welchen. Für alle.', en: 'There is no free lunch. But the coffee is free, so go and get some. For everyone.' } },
     { tier: 'silver', who: 'vera', q: { de: 'Langfristig sind wir alle tot, sagte Keynes. Kurzfristig sitzt du bis drei Uhr morgens in Excel.', en: 'In the long run we are all dead, said Keynes. In the short run you are in Excel until 3 a.m.' } },
@@ -52,7 +52,9 @@
     const coin = '<circle cx="48" cy="44" r="28"/>';
     const cog = `<path d="M${Array.from({ length: 48 }, (_, k) => { const a = k * Math.PI / 24, q = k % 4 < 2 ? 30.5 : 27.5; return (48 + q * Math.cos(a)).toFixed(1) + ' ' + (44 + q * Math.sin(a)).toFixed(1); }).join('L')}Z"/>`;
     const shield = '<path d="M48 14 75 21v22c0 16-11 26-27 32C32 69 21 59 21 43V21Z"/>';
-    const both = (p) => p + `<g transform="matrix(-1 0 0 1 96 0)">${p}</g>`;
+    const both = (p) => `<g class="m-side">${p}</g><g transform="matrix(-1 0 0 1 96 0)"><g class="m-side">${p}</g></g>`;
+    const rays = Array.from({ length: 12 }, (_, k) => `<path d="M41 44 48-14l7 58Z" transform="rotate(${k * 30} 48 44)"/>`).join('');
+    const sparks = [[12, 4, 5], [84, 8, 4], [90, 62, 5], [6, 60, 4], [68, -2, 3.5]].map((q) => star(...q)).join('');
     const wing = '<path d="M24 28C14 27 6 22 1 13c0 14 8 24 23 27Z"/><path d="M24 40C16 39 9 36 4 29c1 12 8 20 20 22Z"/><path d="M25 51c-6 0-11-2-15-7 2 10 8 15 17 17Z"/>';
     const laurel = Array.from({ length: 6 }, (_, k) => { const a = (100 + k * 15) * Math.PI / 180, x = 48 + 40 * Math.cos(a), y = 44 + 40 * Math.sin(a); return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="6" ry="2.7" transform="rotate(${100 + k * 15 + 65} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; }).join('');
     const crown = '<path d="M35 13 32 0l9 6 7-9 7 9 9-6-3 13Z"/>';
@@ -65,12 +67,15 @@
     return (i) => {
       const [form, sign, w, c, l] = SPEC[i], id = 'medal' + i;
       return `<svg viewBox="0 -5 96 88" class="medal"><defs><linearGradient id="${id}" x1=".15" y1="0" x2=".7" y2="1"><stop offset="0" style="stop-color:var(--tier-hi)"/><stop offset=".42" style="stop-color:var(--tier)"/><stop offset="1" style="stop-color:var(--tier-2)"/></linearGradient></defs>`
-        + (w ? `<g fill="url(#${id})" stroke="var(--tier-2)" stroke-width=".8">${both(wing)}</g>` : '')
+        + (i > 7 ? `<g class="m-fx m-rays" fill="var(--tier)">${rays}</g>` : '')
+        + (w ? `<g class="m-wings" fill="url(#${id})" stroke="var(--tier-2)" stroke-width=".8">${both(wing)}</g>` : '')
         + (l ? `<g fill="#7fae5a" stroke="#2f5220" stroke-width=".6">${both(laurel)}</g>` : '')
         + `<g fill="var(--tier-2)">${form}</g><g fill="url(#${id})" transform="translate(48 44) scale(.9) translate(-48 -44)">${form}</g>`
         + `<g fill="none" stroke="var(--tier-2)" stroke-opacity=".55" stroke-width="1.4" transform="translate(48 44) scale(.76) translate(-48 -44)">${form}</g>`
+        + (i > 5 ? `<clipPath id="${id}c">${form}</clipPath><g class="m-fx" clip-path="url(#${id}c)"><path class="m-shine" d="M-14 0h12l-14 84h-12Z" fill="#fff" fill-opacity=".6"/></g>` : '')
         + `<g fill="#1a1208" fill-opacity=".86">${sign}</g>`
-        + (c ? `<g fill="#f0c95c" stroke="#7a5512" stroke-width="1">${crown}</g>` : '') + '</svg>';
+        + (c ? `<g class="m-crown" fill="#f0c95c" stroke="#7a5512" stroke-width="1">${crown}</g>` : '')
+        + (i > 7 ? `<g class="m-fx m-sparks" fill="#fff3c4" stroke="#d99a2b" stroke-width=".5">${sparks}</g>` : '') + '</svg>';
     };
   })();
 
@@ -81,7 +86,7 @@
   const UI = {
     de: {
       firmValue: 'Firmenwert', trust: 'VR-Vertrauen', value: (x) => `CHF ${x} Mio`,
-      career: 'Karriereleiter', careerSub: 'Vom Praktikum bis zum Chairman', careerNext: (x, r) => `Noch ${x} XP bis ${r}`, careerTop: 'Höchster Rang erreicht', careerHere: 'Du bist hier', careerDone: 'Erreicht', careerLocked: (x) => `Noch ${x} XP`, careerLevel: 'Stufe', careerHow: 'XP gibt es für gelöste Aufgaben, Bosse und die Kaffeepause. Wiederholungen zählen halb. Mit der Story allein kommst du bis Partner, für Chairman brauchst du auch Prüfungsaufgaben und Probeprüfungen.', titleCareer: 'Karriereleiter aufklappen', careerClose: 'Zuklappen',
+      career: 'Karriereleiter', careerSub: 'Vom Praktikum bis zum Chairman', careerNext: (x, r) => `Noch ${x} XP bis ${r}`, careerTop: 'Höchster Rang erreicht', careerHere: 'Du bist hier', careerDone: 'Erreicht', careerLocked: (x) => `Noch ${x} XP`, careerLevel: 'Stufe', careerHow: 'XP gibt es für gelöste Aufgaben, Bosse und die Kaffeepause. Wiederholungen zählen halb. Mit der Story allein kommst du bis Partner, für Chairman brauchst du dazu ein paar Nebenquests, Prüfungsaufgaben oder Probeprüfungen.', titleCareer: 'Karriereleiter aufklappen', careerClose: 'Zuklappen',
       titleValue: 'Firmenwert der Haju AG', titleTrust: 'Vertrauen des Verwaltungsrats', titleXp: 'Erfahrungspunkte',
       welcome: (n, r) => `Willkommen zurück, ${n}. Rang: ${r}.`, cont: 'Weiterspielen', chapter: 'Kapitel',
       coffee: 'Kaffeepause', coffeeDue: (n) => `${n} Karte${n > 1 ? 'n' : ''} fällig – kurze Wiederholung`, coffeeFree: 'Gerade nichts fällig – freies Üben möglich',
@@ -140,7 +145,7 @@
     },
     en: {
       firmValue: 'Firm value', trust: 'Board trust', value: (x) => `CHF ${x}m`,
-      career: 'Career ladder', careerSub: 'From intern to chairman', careerNext: (x, r) => `${x} XP to ${r}`, careerTop: 'Highest rank reached', careerHere: 'You are here', careerDone: 'Reached', careerLocked: (x) => `${x} XP to go`, careerLevel: 'Level', careerHow: 'You earn XP for solved tasks, bosses and the coffee break. Replays count half. The story alone takes you up to Partner; Chairman also needs exam problems and mock exams.', titleCareer: 'Open career ladder', careerClose: 'Collapse',
+      career: 'Career ladder', careerSub: 'From intern to chairman', careerNext: (x, r) => `${x} XP to ${r}`, careerTop: 'Highest rank reached', careerHere: 'You are here', careerDone: 'Reached', careerLocked: (x) => `${x} XP to go`, careerLevel: 'Level', careerHow: 'You earn XP for solved tasks, bosses and the coffee break. Replays count half. The story alone takes you up to Partner; for Chairman, add some side quests, exam problems or mock exams.', titleCareer: 'Open career ladder', careerClose: 'Collapse',
       titleValue: 'Firm value of Haju AG', titleTrust: 'Trust of the board of directors', titleXp: 'Experience points',
       welcome: (n, r) => `Welcome back, ${n}. Rank: ${r}.`, cont: 'Continue', chapter: 'Chapter',
       coffee: 'Coffee break', coffeeDue: (n) => `${n} card${n > 1 ? 's' : ''} due – quick review`, coffeeFree: 'Nothing due right now – free practice available',
@@ -721,7 +726,7 @@
         h('div', { class: 'rank-body' },
           h('span', { class: 'rank-lvl' }, `${u('careerLevel')} ${i + 1}`),
           h('h3', { class: 'rank-name' }, rankName(i)),
-          i > cur ? null : h('p', { class: 'rank-quote' }, `«${T(m.q)}» `, h('span', { class: 'rank-who' }, (G.portraits || {})[m.who] ? h('span', { class: 'mini-portrait', 'aria-hidden': 'true', html: G.portraits[m.who] }) : null, T(ch.name || m.who)))),
+          h('p', { class: 'rank-quote' }, `«${T(m.q)}» `, h('span', { class: 'rank-who' }, (G.portraits || {})[m.who] ? h('span', { class: 'mini-portrait', 'aria-hidden': 'true', html: G.portraits[m.who] }) : null, T(ch.name || m.who)))),
         h('div', { class: 'rank-side' },
           h('b', { class: 'rank-xp' }, `${num(r[0])} XP`),
           h('span', { class: 'rank-status' }, i === cur ? u('careerHere') : i < cur ? '✓ ' + u('careerDone') : u('careerLocked', num(r[0] - xp)))));
