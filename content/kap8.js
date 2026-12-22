@@ -596,46 +596,46 @@
 
     exam: [
       {
-        id: 'k8e1', title: L('PS6 · Aufgabe 4: Blue-Chip Corp', 'PS6 · Question 4: Blue-Chip Corp'), kind: 'exam', minutes: 12,
+        id: 'k8e1', title: L('PS6 · Aufgabe 4: Matterhorn Group', 'PS6 · Question 4: Matterhorn Group'), kind: 'exam', minutes: 12,
         blurb: L('r_a, WACC, Vergleich und Hurdle Rate', 'r_a, WACC, comparison and hurdle rate'),
         steps: [
-          { t: 'narr', text: 'Blue-Chip Corp (BCC) is involved in many lines of businesses and has a debt to value ratio of 25%. The equity beta of BCC is 1.2 and its debt beta is 0. The corporate tax rate is 35%, and there is no personal tax. The expected rate of return on the market portfolio is 10%, and the riskfree rate is 4%. The riskiness of the tax shield of BCC’s debt equals the riskiness of assets.' },
-          { t: 'num', q: '(a) What is the all equity opportunity cost of capital, $r_a$, of BCC? (in %)', unit: '%', a: 9.4, xp: 10, explain: '$\\beta_a = 0.75 \\times 1.2 = 0.9$; $r_a = 4\\% + 0.9 \\times 6\\% = 9.4\\%$' },
+          { t: 'narr', text: 'Matterhorn Group (MG) is active in many different industries. Debt makes up 25% of its value. Its shares have a beta of 1.2, its debt a beta of 0. Profits are taxed at 35%, investors pay no personal tax. The market portfolio is expected to return 10%, risk-free money earns 4%. MG’s tax shield carries the same risk as its assets.' },
+          { t: 'num', q: '(a) Find MG’s all-equity cost of capital $r_a$. (in %)', unit: '%', a: 9.4, xp: 10, explain: '$\\beta_a = 0.75 \\times 1.2 = 0.9$; $r_a = 4\\% + 0.9 \\times 6\\% = 9.4\\%$' },
           {
-            t: 'num', q: '(b) What is the weighted average cost of capital (WACC) of BCC? (in %)', unit: '%', a: 9.05, xp: 10,
+            t: 'num', q: '(b) Find MG’s WACC. (in %)', unit: '%', a: 9.05, xp: 10,
             explain: L('$r_e = 4\\% + 1.2 \\times 6\\% = 11.2\\%$, $r_d = 4\\%$. $WACC = 0.75 \\times 11.2\\% + 0.25 \\times 4\\% \\times 0.65 = 9.05\\%$. Exakt nach Miles-Ezzell: $9.4\\% - 0.35 \\times 4\\% \\times 0.25 \\times \\frac{1.094}{1.04} = 9.03\\%$.', '$r_e = 4\\% + 1.2 \\times 6\\% = 11.2\\%$, $r_d = 4\\%$. $WACC = 0.75 \\times 11.2\\% + 0.25 \\times 4\\% \\times 0.65 = 9.05\\%$. Exactly by Miles-Ezzell: $9.4\\% - 0.35 \\times 4\\% \\times 0.25 \\times \\frac{1.094}{1.04} = 9.03\\%$.'),
           },
           {
-            t: 'reflect', xp: 12, q: '(c) Compare the $r_a$ and the WACC. Are they different? Why? (d) Should BCC use the WACC or the all equity opportunity cost of capital as a hurdle rate for projects? Or should it use neither?',
-            model: L('**(c)** $r_a = 9.4\\% > WACC = 9.05\\%$. Die WACC enthält den Steuervorteil der Schulden (Fremdkapitalkosten nach Steuern): $r_a - WACC \\approx L\\,r_d\\,T_c = 0.25 \\times 4\\% \\times 0.35 = 0.35\\%$. Die WACC ist leverage-sensitiv.\n**(d)** Eigentlich **keine von beiden**: BCC ist in vielen Geschäftsfeldern tätig. $r_a$ und WACC spiegeln das Risiko des **Portfolios** von BCC, nicht eines einzelnen Projekts. Jedes Projekt sollte mit Kapitalkosten bewertet werden, die **sein** Risiko widerspiegeln ($\\beta_a$ aus Vergleichsfirmen derselben Branche) – und mit WACC nur, wenn es ein konstantes Leverage hält, sonst APV.', '**(c)** $r_a = 9.4\\% > WACC = 9.05\\%$. WACC includes the tax advantage of debt (after-tax cost of debt): $r_a - WACC \\approx L\\,r_d\\,T_c = 0.25 \\times 4\\% \\times 0.35 = 0.35\\%$. WACC is sensitive to leverage.\n**(d)** Really **neither**: BCC is in many lines of business. $r_a$ and WACC reflect the risk of BCC’s **portfolio**, not of a single project. Each project should be valued at a cost of capital reflecting **its** risk ($\\beta_a$ from comparables in the same industry) – and with WACC only if it keeps constant leverage, otherwise APV.'),
+            t: 'reflect', xp: 12, q: '(c) Do $r_a$ and the WACC differ, and if so, for what reason? (d) Which of the two should MG require from new projects, or is neither suitable?',
+            model: L('**(c)** $r_a = 9.4\\% > WACC = 9.05\\%$. Die WACC enthält den Steuervorteil der Schulden (Fremdkapitalkosten nach Steuern): $r_a - WACC \\approx L\\,r_d\\,T_c = 0.25 \\times 4\\% \\times 0.35 = 0.35\\%$. Die WACC ist leverage-sensitiv.\n**(d)** Eigentlich **keine von beiden**: MG ist in vielen Geschäftsfeldern tätig. $r_a$ und WACC spiegeln das Risiko des **Portfolios** von MG, nicht eines einzelnen Projekts. Jedes Projekt sollte mit Kapitalkosten bewertet werden, die **sein** Risiko widerspiegeln ($\\beta_a$ aus Vergleichsfirmen derselben Branche) – und mit WACC nur, wenn es ein konstantes Leverage hält, sonst APV.', '**(c)** $r_a = 9.4\\% > WACC = 9.05\\%$. WACC includes the tax advantage of debt (after-tax cost of debt): $r_a - WACC \\approx L\\,r_d\\,T_c = 0.25 \\times 4\\% \\times 0.35 = 0.35\\%$. WACC is sensitive to leverage.\n**(d)** Really **neither**: MG is in many lines of business. $r_a$ and WACC reflect the risk of MG’s **portfolio**, not of a single project. Each project should be valued at a cost of capital reflecting **its** risk ($\\beta_a$ from comparables in the same industry) – and with WACC only if it keeps constant leverage, otherwise APV.'),
           },
         ],
       },
       {
-        id: 'k8e2', title: L('PS6 · Aufgabe 5: XYZ und ABC', 'PS6 · Question 5: XYZ and ABC'), kind: 'exam', minutes: 10,
+        id: 'k8e2', title: L('PS6 · Aufgabe 5: Nordau und Südau', 'PS6 · Question 5: Nordau and Südau'), kind: 'exam', minutes: 10,
         blurb: L('Falscher Vergleich, Miles-Ezzell mit Kreditlimite', 'Wrong comparable, Miles-Ezzell with a credit limit'),
         steps: [
-          { t: 'narr', text: 'The cost of equity of XYZ Corporation is 30% and it is paying 10% on its debt. XYZ Corporation is currently considering whether to invest in a project. It has been estimated that the (all equity) expected cash flows from this project are 20 per year in perpetuity, starting a year after investment. The project has a cost of 100. The all equity financed firm, ABC Corporation, consists of a similar project. ABC’s cost of equity is 20%. ABC’s bank has told ABC that the bank would be willing to extend a loan not to exceed 40% of ABC’s market value at any time. The borrowing rate for ABC would also be 10%.' },
+          { t: 'narr', text: 'Nordau AG has a cost of equity of 30% and pays 10% interest on its debt. It is looking at a project that costs 100 and should bring in 20 every year from next year on, forever (expected, as if financed by equity only). Südau AG, which has no debt, runs a business just like this project, and its cost of equity is 20%. Its bank would lend it money at 10% too, as long as the loan never exceeds 40% of Südau’s market value.' },
           {
-            t: 'num', q: '(a) Suppose there are no taxes and markets are perfect. What is the NPV of the project?', a: 0, xp: 8,
-            mistakes: [{ a: -100 + 20 / 0.3, fb: L('XYZs Eigenkapitalkosten spiegeln XYZs Risiko und Leverage, nicht das des Projekts. Die richtige Vergleichsfirma ist ABC (eigenfinanziert): $r_a = 20\\%$.', 'XYZ’s cost of equity reflects XYZ’s risk and leverage, not the project’s. The right comparable is ABC (all equity): $r_a = 20\\%$.') }],
-            explain: L('M&M gilt: $NPV = -100 + 20/0.2 = 0$. XYZ ist indifferent.', 'M&M holds: $NPV = -100 + 20/0.2 = 0$. XYZ is indifferent.'),
+            t: 'num', q: '(a) Perfect markets, no taxes: what is the project’s NPV?', a: 0, xp: 8,
+            mistakes: [{ a: -100 + 20 / 0.3, fb: L('Nordaus Eigenkapitalkosten spiegeln Nordaus Risiko und Leverage, nicht das des Projekts. Die richtige Vergleichsfirma ist Südau (eigenfinanziert): $r_a = 20\\%$.', 'Nordau’s cost of equity reflects Nordau’s risk and leverage, not the project’s. The right comparable is Südau (all equity): $r_a = 20\\%$.') }],
+            explain: L('M&M gilt: $NPV = -100 + 20/0.2 = 0$. Nordau ist indifferent.', 'M&M holds: $NPV = -100 + 20/0.2 = 0$. Nordau is indifferent.'),
           },
           {
-            t: 'num', q: '(b) Now the corporate tax rate is 30% (no personal taxes; 20 is after corporate tax). Assume XYZ can lever the project like ABC, i.e. at 40% of value at all times. Discount rate by Miles-Ezzell? (in %)', unit: '%', dec: 3, a: me(0.2, 0.1, 0.3, 0.4) * 100, xp: 12,
+            t: 'num', q: '(b) Profits are now taxed at 30% (no personal taxes; the 20 is already after corporate tax). Nordau can borrow against the project on Südau’s terms, always 40% of its value. Which discount rate does Miles-Ezzell give? (in %)', unit: '%', dec: 3, a: me(0.2, 0.1, 0.3, 0.4) * 100, xp: 12,
             explain: '$20\\% - 0.3 \\times 10\\% \\times 0.4 \\times \\frac{1.2}{1.1} = 18.69\\%$',
           },
-          { t: 'num', q: 'APV of the project? Should XYZ invest?', a: -100 + 20 / me(0.2, 0.1, 0.3, 0.4), xp: 10, explain: L('$-100 + 20/0.18691 = 7.00 > 0$ → ja, wegen des Steuerschilds (konstantes Leverage → Steuerschild so riskant wie die Aktiven → genau der Fall für Miles-Ezzell).', '$-100 + 20/0.18691 = 7.00 > 0$ → yes, thanks to the tax shield (constant leverage → tax shield as risky as the assets → exactly the Miles-Ezzell case).') },
+          { t: 'num', q: 'What is the project’s APV, and should Nordau go ahead?', a: -100 + 20 / me(0.2, 0.1, 0.3, 0.4), xp: 10, explain: L('$-100 + 20/0.18691 = 7.00 > 0$ → ja, wegen des Steuerschilds (konstantes Leverage → Steuerschild so riskant wie die Aktiven → genau der Fall für Miles-Ezzell).', '$-100 + 20/0.18691 = 7.00 > 0$ → yes, thanks to the tax shield (constant leverage → tax shield as risky as the assets → exactly the Miles-Ezzell case).') },
         ],
       },
       {
-        id: 'k8e3', title: L('PS6 · Aufgabe 6: NewABC und zwei Schuldenpolitiken', 'PS6 · Question 6: NewABC and two debt policies'), kind: 'exam', minutes: 14,
+        id: 'k8e3', title: L('PS6 · Aufgabe 6: Westau und zwei Schuldenpolitiken', 'PS6 · Question 6: Westau and two debt policies'), kind: 'exam', minutes: 14,
         blurb: L('Asset-Beta, Wert, konstantes D/V vs. fixe Schuld', 'Asset beta, value, constant D/V vs. fixed debt'),
         steps: [
-          { t: 'narr', text: 'The firm ABC has a market capitalization of 1600 and debt with a market value of 400. The equity beta is 1, the debt beta is 0, and the riskiness of the tax shield equals the riskiness of the assets. The all equity firm NewABC is in a similar line of business and has expected cash flows after tax of 160 in perpetuity (starting next year). The corporate tax rate is 30%, and there are no personal taxes. The riskfree rate is 4% and the expected rate of return on the market portfolio is 9%.' },
+          { t: 'narr', text: 'Ostau AG has shares worth 1600 and debt worth 400, both at market prices. Its equity beta is 1, its debt beta 0, and its tax shield is as risky as its assets. Westau AG does much the same business without any debt. After tax it is expected to earn 160 a year forever, starting in a year. Corporate tax is 30%, personal taxes are zero. Risk-free money earns 4%, the market portfolio is expected to return 9%.' },
           {
-            t: 'table', xp: 14, q: '(a) Complete the table for NewABC.',
-            cols: ['', 'NewABC'],
+            t: 'table', xp: 14, q: '(a) Work out these figures for Westau.',
+            cols: ['', 'Westau'],
             rows: [
               { label: 'Asset beta', cells: [{ a: 0.8 }] },
               { label: '$r_a$ (%)', cells: [{ a: 8 }] },
@@ -643,9 +643,9 @@
             ],
             explain: '$\\beta_a = 0.8 \\times 1 = 0.8$; $r_a = 4\\% + 0.8 \\times 5\\% = 8\\%$; $V = 160/0.08 = 2000$',
           },
-          { t: 'narr', text: 'Policy 1 involves having a constant debt to value ratio of 40%. The debt will be risk free. Policy 2 involves having a fixed amount of debt of 800 in perpetuity, which can be issued at par with a coupon of 4%.' },
+          { t: 'narr', text: 'Westau now considers taking on risk-free debt. Policy 1: debt always equals 40% of firm value. Policy 2: debt stays at 800 forever, issued at face value with a 4% coupon.' },
           {
-            t: 'table', xp: 24, q: '(b) Fill in the table of market values immediately after the change in capital structure.',
+            t: 'table', xp: 24, q: '(b) What are firm, equity and debt worth at market prices once each policy is in place?',
             cols: ['', 'Policy 1 (constant leverage ratio)', 'Policy 2 (constant debt)'],
             rows: [
               { label: 'Firm', cells: [{ a: 160 / me(0.08, 0.04, 0.3, 0.4), dec: 1 }, { a: 2240, dec: 0 }] },
@@ -656,7 +656,7 @@
             explain: L('Politik 1: $V = 160/0.07502 = 2132.9$, D = 853.2, E = 1279.7. Politik 2: $V = 2000 + 0.3 \\times 800 = 2240$, E = 1440.\n(Mit dem Zwei-Schritt-Verfahren und allen Steuerschilden zu $r_a$ käme 2127.7 heraus – Miles-Ezzell diskontiert den ersten Steuerschild mit $r_d$, weil er schon bekannt ist.)', 'Policy 1: $V = 160/0.07502 = 2132.9$, D = 853.2, E = 1279.7. Policy 2: $V = 2000 + 0.3 \\times 800 = 2240$, E = 1440.\n(With the two-step procedure and all tax shields at $r_a$ you would get 2127.7 – Miles-Ezzell discounts the first tax shield at $r_d$ because it is already known.)'),
           },
           {
-            t: 'reflect', xp: 10, q: '(c) What is the reason behind the difference (if any) in firm value under the two debt policies?',
+            t: 'reflect', xp: 10, q: '(c) Do the two policies lead to different firm values? Explain why.',
             model: L('Zum einen ist die Schuld unter Politik 2 grösser (800 vs. ca. 853 – hier ähnlich). Der Hauptgrund ist die **Riskiness des Steuerschilds**: Bei fixer Schuld ist er so riskant wie die (risikolosen) Schulden und wird mit $r_d = 4\\%$ diskontiert → $PV(TS) = T_c D = 240$. Bei konstantem D/V schwankt die künftige Schuld mit dem Firmenwert; die Steuerschilde (ab dem zweiten) sind so riskant wie die Aktiven und werden mit $r_a = 8\\%$ diskontiert → nur ca. 133 Wertzuwachs.', 'Partly, the debt amount differs (800 vs. about 853 – similar here). The main reason is the **riskiness of the tax shield**: with fixed debt it is as risky as the (risk-free) debt and is discounted at $r_d = 4\\%$ → $PV(TS) = T_c D = 240$. With constant D/V, future debt moves with firm value; the tax shields (from the second one on) are as risky as the assets and are discounted at $r_a = 8\\%$ → only about 133 of added value.'),
           },
         ],
@@ -668,7 +668,7 @@
           { t: 'narr', text: L('**Q1 (BMA 18.15):** Ein Projekt kostet 1 Mio. und hat einen Basis-NPV von genau null.', '**Q1 (BMA 18.15):** A project costs USD 1 million and has a base-case NPV of exactly zero.') },
           { t: 'num', q: L('(a) Die Firma muss 500 000 über eine Aktienemission aufnehmen. Emissionskosten: 15 % des **Nettoerlöses**. APV? (in Tausend)', '(a) The firm must raise USD 500,000 through a stock issue. Issue costs are 15% of **net proceeds**. APV? (in thousands)'), a: -75, xp: 6, explain: '$0 - 0.15 \\times 500 = -75$' },
           { t: 'num', q: L('(b) Keine Emissionskosten, aber die Schuldenkapazität steigt um 500 000. Barwert der Steuerschilde: 76 000. APV? (in Tausend)', '(b) No issue costs, but debt capacity rises by USD 500,000. PV of the interest tax shields: USD 76,000. APV? (in thousands)'), a: 76, xp: 4, explain: '$0 + 76 = 76$' },
-          { t: 'narr', text: L('**Q2 (BMA 18.17), Digital Organics:** Investition 1 000 (Tausend) heute, Cash Flows nach Steuern 600 im Jahr 1 und 700 im Jahr 2. $r_a = 12\\%$, Zins 8 %. Die Firma leiht 300 und zahlt sie in zwei gleichen Raten von 150 zurück. Steuerschild: 0.30 pro Dollar Zins, so riskant wie die Schulden.', '**Q2 (BMA 18.17), Digital Organics:** investment 1,000 (thousand) today, after-tax cash flows 600 in year 1 and 700 in year 2. $r_a = 12\\%$, borrowing rate 8%. The firm borrows 300 and repays it in two equal instalments of 150. Tax shield: USD 0.30 per dollar of interest, as risky as the debt.') },
+          { t: 'narr', text: L('**Q2 (BMA 18.17), Alpenlabor:** Investition 1 000 (Tausend) heute, Cash Flows nach Steuern 600 im Jahr 1 und 700 im Jahr 2. $r_a = 12\\%$, Zins 8 %. Die Firma leiht 300 und zahlt sie in zwei gleichen Raten von 150 zurück. Steuerschild: 0.30 pro Dollar Zins, so riskant wie die Schulden.', '**Q2 (BMA 18.17), Alpenlabor:** investment 1,000 (thousand) today, after-tax cash flows 600 in year 1 and 700 in year 2. $r_a = 12\\%$, borrowing rate 8%. The firm borrows 300 and repays it in two equal instalments of 150. Tax shield: USD 0.30 per dollar of interest, as risky as the debt.') },
           {
             t: 'table', xp: 22, q: L('Fülle aus (in Tausend).', 'Fill in (in thousands).'),
             cols: ['', L('Jahr 1', 'Year 1'), L('Jahr 2', 'Year 2')],
@@ -680,7 +680,7 @@
             ],
           },
           {
-            t: 'num', q: L('APV von Digital Organics? (in Tausend)', 'APV of Digital Organics? (in thousands)'), a: -1000 + 600 / 1.12 + 700 / 1.12 ** 2 + 7.2 / 1.08 + 3.6 / 1.08 ** 2, xp: 10,
+            t: 'num', q: L('APV von Alpenlabor? (in Tausend)', 'APV of Alpenlabor? (in thousands)'), a: -1000 + 600 / 1.12 + 700 / 1.12 ** 2 + 7.2 / 1.08 + 3.6 / 1.08 ** 2, xp: 10,
             explain: L('$NPV = -1000 + 600/1.12 + 700/1.12^2 = 93.75$; $PV(TS) = 6.67 + 3.09 = 9.75$; APV = 103.50. Der Steuerschild wird mit $r_d$ diskontiert, weil die Schulden einem fixen Plan folgen.', '$NPV = -1000 + 600/1.12 + 700/1.12^2 = 93.75$; $PV(TS) = 6.67 + 3.09 = 9.75$; APV = 103.50. The tax shield is discounted at $r_d$ because the debt follows a fixed schedule.'),
           },
           { t: 'narr', text: L('**Q3 (BMA 18.20), Solarboiler:** Investition 10 Mio., 1.75 Mio. pro Jahr nach Steuern für 10 Jahre, $r_a = 12\\%$. Finanziert mit 5 Mio. Schulden zu 8 % und 5 Mio. Eigenkapital, $T_c = 21\\%$. Die Schuld wird in gleichen Raten von 0.5 Mio. pro Jahr getilgt.', '**Q3 (BMA 18.20), solar water heaters:** investment USD 10m, USD 1.75m per year after tax for 10 years, $r_a = 12\\%$. Financed with USD 5m of debt at 8% and USD 5m of equity, $T_c = 21\\%$. The debt is repaid in equal instalments of USD 0.5m per year.') },

@@ -4,7 +4,7 @@
   const L = G.L;
   const pc = (x, d) => G.pc(x, d);
 
-  // AWidget (H3, F.34–36; PS4 Q1)
+  // Widgetta (H3, F.34–36; PS4 Q1)
   const aw = (p) => {
     const need = p.I * 1.08;
     const npv = (p.q * 180 + (1 - p.q) * 60) / 1.08 - p.I;
@@ -86,7 +86,7 @@
     },
 
     formulas: [
-      { id: 'fd', title: L('Financial Distress', 'Financial distress'), slide: 'H3 · F.30–31', note: L('Eine Firma ist in Financial Distress, wenn ihre Cash Flows nicht für den Schuldendienst reichen. Nicht dasselbe wie **ökonomischer** Distress: Eine Firma kann als Going Concern lebensfähig sein. Ausgänge: Workout, Chapter 11 (Reorganisation), Chapter 7 (Liquidation).', 'A firm is in financial distress if its cash flows are insufficient to service its debt. Not the same as **economic** distress: a firm can be viable as a going concern. Outcomes: workout, Chapter 11 (reorganisation), Chapter 7 (liquidation).') },
+      { id: 'fd', title: L('Financial Distress', 'Financial distress'), slide: 'H3 · F.30–31', note: L('Eine Firma ist in Financial Distress, wenn ihre Cash Flows nicht für den Schuldendienst reichen. Nicht dasselbe wie **ökonomischer** Distress: Eine Firma kann als Going Concern lebensfähig sein. Ausgänge: Workout, Chapter 11 (Reorganisation), Chapter 7 (Liquidation).', 'Financial distress: the cash coming in does not cover interest and repayments. **Economic** distress is something else: the business itself can still be healthy. Outcomes: workout, Chapter 11 (reorganisation), Chapter 7 (liquidation).') },
       { id: 'bc', title: L('Konkurskosten: Arten und Träger', 'Bankruptcy costs: types and who bears them'), slide: 'H3 · F.32–33', note: L('Direkt: Anwalts- und Beratungskosten. Indirekt: Kunden, Lieferanten und Talente gehen, Management abgelenkt, entgangene positive NPV-Projekte, ineffiziente Liquidation/Fortführung. **Ex post** tragen sie die Gläubiger, **ex ante** die Aktionäre (über höhere Zinsen). Grösse: ca. 10–20 % (Andrade & Kaplan) bis 45 % (Glover) des Firmenwerts.', 'Direct: legal and advisory fees. Indirect: customers, suppliers and talent leave, management distracted, foregone positive-NPV projects, inefficient liquidation/continuation. **Ex post** creditors bear them, **ex ante** shareholders (through higher interest). Size: about 10–20% (Andrade & Kaplan) to 45% (Glover) of firm value.') },
       { id: 'exante', title: L('Ex-ante-Kosten des Konkurses', 'Ex-ante cost of bankruptcy'), slide: 'H3 · F.34–36', tex: '\\Delta E_0 = -\\frac{\\Pr(\\text{Konkurs}) \\times BC}{1 + r_f}', note: L('Gläubiger preisen erwartete Konkurskosten in den Zins ein. Die Aktionäre verlieren genau den Barwert der erwarteten Konkurskosten.', 'Creditors price expected bankruptcy costs into the interest rate. Shareholders lose exactly the PV of expected bankruptcy costs.') },
       { id: 'rnval', after: 'k6s2', title: L('Risikoneutrale Bewertung', 'Risk-neutral valuation'), slide: 'H3 · F.34–36', tex: 'PV = \\frac{q\\,X_{boom} + (1-q)\\,X_{slump}}{1 + r_f}', note: L('$q$ = risikoneutrale Wahrscheinlichkeit.', '$q$ = risk-neutral probability.') },
@@ -116,7 +116,7 @@
           { t: 'say', who: 'dieter', text: L('Panik! Sind wir pleite?! Ist Haju jetzt wertlos?!', 'Panic! Are we bankrupt?! Is Haju worthless now?!') },
           {
             t: 'concept', title: L('Financial Distress', 'Financial distress'), slide: L('H3 · Folien 30–31', 'H3 · slides 30–31'), unlock: 'fd',
-            body: L('Eine Firma ist in **Financial Distress**, wenn ihre Cash Flows nicht reichen, um die Schulden zu bedienen. Das ist **nicht** dasselbe wie ökonomischer Distress: Eine Firma kann als Going Concern lebensfähig sein und trotzdem ihre Schulden nicht zahlen können. Mit genug Schulden gerät jede Firma in Distress.\n\nMögliche Ausgänge: **Workout** (Verhandlung mit Gläubigern), formeller Konkurs: **Chapter 11** (Reorganisation) oder **Chapter 7** (Liquidation). Viele formelle Verfahren folgen auf gescheiterte Workouts.', 'A firm is in **financial distress** if its cash flows are insufficient to service its debt. That is **not** the same as economic distress: a firm can be viable as a going concern and still be unable to pay its debts. With enough debt, any firm ends up in distress.\n\nPossible outcomes: **workout** (negotiation with creditors), formal bankruptcy: **Chapter 11** (reorganisation) or **Chapter 7** (liquidation). Many formal proceedings follow failed workouts.'),
+            body: L('Eine Firma ist in **Financial Distress**, wenn ihre Cash Flows nicht reichen, um die Schulden zu bedienen. Das ist **nicht** dasselbe wie ökonomischer Distress: Eine Firma kann als Going Concern lebensfähig sein und trotzdem ihre Schulden nicht zahlen können. Mit genug Schulden gerät jede Firma in Distress.\n\nMögliche Ausgänge: **Workout** (Verhandlung mit Gläubigern), formeller Konkurs: **Chapter 11** (Reorganisation) oder **Chapter 7** (Liquidation). Viele formelle Verfahren folgen auf gescheiterte Workouts.', '**Financial distress** means that the cash coming in does not cover interest and repayments. Economic distress is **something else**: a business can be healthy and still be unable to pay its debts. With enough debt, any firm ends up in distress.\n\nPossible outcomes: **workout** (negotiation with creditors), formal bankruptcy: **Chapter 11** (reorganisation) or **Chapter 7** (liquidation). Many formal proceedings follow failed workouts.'),
           },
           {
             t: 'choice', q: L('Ist Haju jetzt wertlos?', 'Is Haju worthless now?'),
@@ -144,11 +144,11 @@
       },
 
       {
-        id: 'k6s2', title: L('AWidget: Wer zahlt die Zeche?', 'AWidget: who picks up the bill?'), kind: 'story', minutes: 14,
+        id: 'k6s2', title: L('Widgetta: Wer zahlt die Zeche?', 'Widgetta: who picks up the bill?'), kind: 'story', minutes: 14,
         blurb: L('Ex-ante-Kosten des Konkurses (H3 Beispiel, PS4 Q1)', 'Ex-ante cost of bankruptcy (H3 example, PS4 Q1)'),
         params: (R) => ({ q: R.pick([0.4, 0.5, 0.6]), BC: R.pick([10, 20]), I: 70 }),
         steps: [
-          { t: 'narr', text: (p) => L(`Die Tochter «AWidget» hat ein neues Widget entwickelt und braucht 70 für die Investition. In einem Boom bringt das Projekt nächstes Jahr 180, in einer Rezession 60. Risikoneutrale Wahrscheinlichkeit des Booms: ${p.q}. Risikoloser Zins 8 %. Finanzierung mit einer Nullcoupon-Anleihe.`, `Subsidiary "AWidget" has developed a new widget and needs 70 for the investment. In a boom the project returns 180 next year, in a slump 60. Risk-neutral probability of a boom: ${p.q}. Risk-free rate 8%. Financed with a zero-coupon bond.`) },
+          { t: 'narr', text: (p) => L(`Die Tochter «Widgetta» hat ein neues Widget entwickelt und braucht 70 für die Investition. In einem Boom bringt das Projekt nächstes Jahr 180, in einer Rezession 60. Risikoneutrale Wahrscheinlichkeit des Booms: ${p.q}. Risikoloser Zins 8 %. Finanzierung mit einer Nullcoupon-Anleihe.`, `Subsidiary "Widgetta" has developed a new widget and needs 70 for the investment. In a boom the project returns 180 next year, in a slump 60. Risk-neutral probability of a boom: ${p.q}. Risk-free rate 8%. Financed with a zero-coupon bond.`) },
           {
             t: 'num', q: L('NPV des Projekts?', 'NPV of the project?'),
             a: (p) => aw(p).npv, xp: 6, explain: (p) => `$-70 + \\frac{180 \\times ${p.q} + 60 \\times ${G.n(1 - p.q, 1)}}{1.08} = ${G.n(aw(p).npv)}$`,
@@ -329,32 +329,32 @@
 
     exam: [
       {
-        id: 'k6e1', title: L('PS4 · Aufgabe 1: AWidget', 'PS4 · Question 1: AWidget'), kind: 'exam', minutes: 12,
+        id: 'k6e1', title: L('PS4 · Aufgabe 1: Widgetta', 'PS4 · Question 1: Widgetta'), kind: 'exam', minutes: 12,
         blurb: L('Payoffs bei verschiedenen Boom-Wahrscheinlichkeiten', 'Payoffs for different boom probabilities'),
         steps: [
-          { t: 'narr', text: 'You, the shareholders of AWidget Corp, need to raise 70 for a new widget. If the economy booms, the project returns 180 next year; if it slumps, 60. The risk free rate is 8%. Markets are perfect. The project is financed with a debt issue.' },
-          { t: 'num', q: '(a) Risk-neutral probability of a boom = 1. Face value of debt F?', a: 75.6, xp: 4, explain: '$70 \\times 1.08 = 75.6$ (risk-free)' },
-          { t: 'num', q: '(a) Value of equity today?', a: (180 - 75.6) / 1.08, xp: 4, explain: L('$104.4/1.08 = 96.67$ = NPV', '$104.4/1.08 = 96.67$ = NPV') },
-          { t: 'num', q: '(b) Probability of a boom = 0.8. Face value F?', a: (75.6 - 12) / 0.8, xp: 6, explain: '$(75.6 - 0.2 \\times 60)/0.8 = 79.5$' },
-          { t: 'num', q: '(b) Value of equity today?', a: (0.8 * (180 - 79.5)) / 1.08, xp: 6, explain: L('$0.8 \\times 100.5 / 1.08 = 74.44$ = NPV (c): Ohne Konkurskosten erhalten die Aktionäre immer den NPV.', '$0.8 \\times 100.5 / 1.08 = 74.44$ = NPV (c): without bankruptcy costs shareholders always get the NPV.') },
-          { t: 'num', q: '(d) As in (b), but with direct bankruptcy costs of 20. Value of equity today?', a: (0.8 * (180 - 84.5)) / 1.08, xp: 8, explain: L('$F = (75.6 - 0.2 \\times 40)/0.8 = 84.5$; $E = 0.8 \\times 95.5/1.08 = 70.74$. Verlust $3.70 = 0.2 \\times 20/1.08$.', '$F = (75.6 - 0.2 \\times 40)/0.8 = 84.5$; $E = 0.8 \\times 95.5/1.08 = 70.74$. Loss $3.70 = 0.2 \\times 20/1.08$.') },
-          { t: 'num', q: '(d) Lecture case (boom probability 0.4) with bankruptcy costs 20: value of equity today?', a: 18.9, tol: { abs: 0.02 }, xp: 6, explain: '$F = 129$; $E = 0.4 \\times 51/1.08 = 18.89$' },
-          { t: 'reflect', xp: 8, q: '(e) How would your results change if you (the shareholders) did not have limited liability (and always had enough wealth to pay the debtholders)?', model: L('Die Anleihe wird **risikolos** (F = 75.6). Im schlechten Zustand zahlen die Aktionäre nach (60 − 75.6 = −15.6). Es kommt nie zum Ausfall → **keine Konkurskosten**, die Aktionäre erhalten in allen Fällen den vollen NPV.', 'The bond becomes **risk-free** (F = 75.6). In the bad state shareholders pay in (60 − 75.6 = −15.6). Default never occurs → **no bankruptcy costs**, shareholders receive the full NPV in all cases.') },
+          { t: 'narr', text: 'You own Widgetta and need 70 to launch a new widget. Next year the launch brings in 180 in a boom and 60 in a slump. Risk-free money earns 8%, and there are no market frictions. You borrow the full amount by issuing a bond.' },
+          { t: 'num', q: '(a) The risk-neutral boom probability is 1. Which face value F must the bond have?', a: 75.6, xp: 4, explain: '$70 \\times 1.08 = 75.6$ (risk-free)' },
+          { t: 'num', q: '(a) What is your equity worth today?', a: (180 - 75.6) / 1.08, xp: 4, explain: L('$104.4/1.08 = 96.67$ = NPV', '$104.4/1.08 = 96.67$ = NPV') },
+          { t: 'num', q: '(b) The boom probability falls to 0.8. Which face value F is needed now?', a: (75.6 - 12) / 0.8, xp: 6, explain: '$(75.6 - 0.2 \\times 60)/0.8 = 79.5$' },
+          { t: 'num', q: '(b) What is your equity worth today?', a: (0.8 * (180 - 79.5)) / 1.08, xp: 6, explain: L('$0.8 \\times 100.5 / 1.08 = 74.44$ = NPV (c): Ohne Konkurskosten erhalten die Aktionäre immer den NPV.', '$0.8 \\times 100.5 / 1.08 = 74.44$ = NPV (c): without bankruptcy costs shareholders always get the NPV.') },
+          { t: 'num', q: '(d) Same as (b), but a default directly costs 20. What is your equity worth today?', a: (0.8 * (180 - 84.5)) / 1.08, xp: 8, explain: L('$F = (75.6 - 0.2 \\times 40)/0.8 = 84.5$; $E = 0.8 \\times 95.5/1.08 = 70.74$. Verlust $3.70 = 0.2 \\times 20/1.08$.', '$F = (75.6 - 0.2 \\times 40)/0.8 = 84.5$; $E = 0.8 \\times 95.5/1.08 = 70.74$. Loss $3.70 = 0.2 \\times 20/1.08$.') },
+          { t: 'num', q: '(d) Boom probability 0.4 and default costs of 20: what is your equity worth today?', a: 18.9, tol: { abs: 0.02 }, xp: 6, explain: '$F = 129$; $E = 0.4 \\times 51/1.08 = 18.89$' },
+          { t: 'reflect', xp: 8, q: '(e) Suppose you were personally liable for the debt and rich enough to always repay it. What changes in your results?', model: L('Die Anleihe wird **risikolos** (F = 75.6). Im schlechten Zustand zahlen die Aktionäre nach (60 − 75.6 = −15.6). Es kommt nie zum Ausfall → **keine Konkurskosten**, die Aktionäre erhalten in allen Fällen den vollen NPV.', 'The bond becomes **risk-free** (F = 75.6). In the bad state shareholders pay in (60 − 75.6 = −15.6). Default never occurs → **no bankruptcy costs**, shareholders receive the full NPV in all cases.') },
         ],
       },
       {
         id: 'k6e2', title: L('PS4 · Aufgabe 2: Das Grundstück (Berk/DeMarzo)', 'PS4 · Question 2: Vacant land (Berk/DeMarzo)'), kind: 'exam', minutes: 10,
-        blurb: L('Debt Overhang mit Originalzahlen', 'Debt overhang with the original numbers'),
+        blurb: L('Debt Overhang als Zahlenbeispiel', 'Debt overhang as a worked example'),
         steps: [
-          { t: 'narr', text: 'A firm’s only asset is a plot of vacant land; its only liability is debt of 15 million due in one year. If left vacant, the land will be worth 10 million in one year. Alternatively, the firm can develop the land at an upfront cost of 20 million; the developed land will be worth 35 million in one year. The risk-free rate is 10%, all cash flows are risk-free, no taxes.' },
-          { t: 'num', q: '(a) Not developed: value of equity today?', a: 0, xp: 3 },
-          { t: 'num', q: '(a) Not developed: value of debt today?', a: 10 / 1.1, xp: 4, explain: '$10/1.1 = 9.09$' },
-          { t: 'num', q: '(b) NPV of developing the land?', a: 35 / 1.1 - 20 - 10 / 1.1, xp: 8, explain: '$(35 - 10)/1.1 - 20 = 2.73$' },
-          { t: 'num', q: '(c) Raise 20 from equity holders and develop: value of equity today?', a: 20 / 1.1, xp: 4, explain: '$(35 - 15)/1.1 = 18.18$' },
-          { t: 'num', q: '(c) … value of debt today?', a: 15 / 1.1, xp: 4, explain: '$15/1.1 = 13.64$' },
-          { t: 'choice', q: '(d) Would equity holders be willing to provide the 20 million?', options: [{ text: L('Nein – ihr Anteil am Mehrwert ist kleiner als 20', 'No – their share of the added value is below 20'), ok: true }, { text: L('Ja – das Projekt hat einen positiven NPV', 'Yes – the project has a positive NPV'), ok: false }, { text: L('Ja – sonst geht die Firma sicher in Konkurs', 'Yes – otherwise the firm surely goes bankrupt'), ok: false }], explain: L('$18.18 - 20 = -1.82 < 0$', '$18.18 - 20 = -1.82 < 0$') },
-          { t: 'num', q: '(e) Wealth transfer to debt holders?', a: 15 / 1.1 - 10 / 1.1, xp: 4, explain: L('$13.64 - 9.09 = 4.55$; Aktionäre netto −1.82; Summe = NPV 2.73.', '$13.64 - 9.09 = 4.55$; shareholders net −1.82; sum = NPV 2.73.') },
-          { t: 'num', q: '(f) How big would the value of the land after investment have to be to make the shareholders willing to inject the 20 million?', a: 37, xp: 6, explain: '$(W - 15)/1.1 \\geq 20 \\Rightarrow W \\geq 37$' },
+          { t: 'narr', text: 'A company owns nothing but an empty building plot, and it owes 15 million, payable in a year. Left as it is, the plot will fetch 10 million by then. If the company spends 20 million on construction now, the plot will fetch 35 million instead. Every cash flow is certain, the risk-free rate is 10%, and there are no taxes.' },
+          { t: 'num', q: '(a) The plot stays empty: what is the equity worth today?', a: 0, xp: 3 },
+          { t: 'num', q: '(a) The plot stays empty: what is the debt worth today?', a: 10 / 1.1, xp: 4, explain: '$10/1.1 = 9.09$' },
+          { t: 'num', q: '(b) What is the NPV of building?', a: 35 / 1.1 - 20 - 10 / 1.1, xp: 8, explain: '$(35 - 10)/1.1 - 20 = 2.73$' },
+          { t: 'num', q: '(c) Shareholders put in the 20 and the company builds: what is the equity worth today?', a: 20 / 1.1, xp: 4, explain: '$(35 - 15)/1.1 = 18.18$' },
+          { t: 'num', q: '(c) … and what is the debt worth today?', a: 15 / 1.1, xp: 4, explain: '$15/1.1 = 13.64$' },
+          { t: 'choice', q: '(d) Will the shareholders agree to put in the 20 million?', options: [{ text: L('Nein – ihr Anteil am Mehrwert ist kleiner als 20', 'No – their share of the added value is below 20'), ok: true }, { text: L('Ja – das Projekt hat einen positiven NPV', 'Yes – the project has a positive NPV'), ok: false }, { text: L('Ja – sonst geht die Firma sicher in Konkurs', 'Yes – otherwise the firm surely goes bankrupt'), ok: false }], explain: L('$18.18 - 20 = -1.82 < 0$', '$18.18 - 20 = -1.82 < 0$') },
+          { t: 'num', q: '(e) How much value moves to the lenders?', a: 15 / 1.1 - 10 / 1.1, xp: 4, explain: L('$13.64 - 9.09 = 4.55$; Aktionäre netto −1.82; Summe = NPV 2.73.', '$13.64 - 9.09 = 4.55$; shareholders net −1.82; sum = NPV 2.73.') },
+          { t: 'num', q: '(f) From which value of the finished plot on would shareholders put in the 20 million?', a: 37, xp: 6, explain: '$(W - 15)/1.1 \\geq 20 \\Rightarrow W \\geq 37$' },
         ],
       },
     ],

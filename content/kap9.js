@@ -772,10 +772,10 @@
 
     exam: [
       {
-        id: 'k9e1', title: L('PS7 · Aufgabe 7: Travelling Salmon', 'PS7 · Question 7: Travelling Salmon'), kind: 'exam', minutes: 14,
+        id: 'k9e1', title: L('PS7 · Aufgabe 7: Forelle AG', 'PS7 · Question 7: Forelle AG'), kind: 'exam', minutes: 14,
         blurb: L('Parität und Arbitrage, Binomialmodell über ein und zwei Jahre', 'Parity and arbitrage, binomial model over one and two years'),
         steps: [
-          { t: 'narr', text: 'The current stock price of the non-dividend paying company Travelling Salmon is 80. The riskfree rate is 5%. (These two numbers are valid for all parts of this question.)\n(a) Consider a European call option on one Travelling Salmon share and a European put option on one Travelling Salmon share. Each option has an exercise price of 105 and matures in one year. Suppose that the call option just described sells for 3 and the put option sells for 18. Can you make riskfree arbitrage? If so, describe how to make it. If not, explain why.' },
+          { t: 'narr', text: 'Forelle AG pays no dividends and its share trades at 80. Risk-free money earns 5%. Both figures hold for the whole task.\n(a) There is a European call and a European put on the share, both with strike 105 and one year to run. The call trades at 3, the put at 18. Check whether these prices allow a riskless profit. If they do, how would you lock it in?' },
           {
             t: 'choice', q: L('(a) Gibt es eine Arbitrage?', '(a) Is there an arbitrage?'),
             options: [
@@ -786,14 +786,14 @@
             explain: L('$C - P = 3 - 18 = -15$, aber $S - PV(K) = 80 - 105/1.05 = -20$. Die linke Seite ist zu teuer: Call (relativ zu teuer) verkaufen, Put (zu billig) kaufen; dazu Aktie kaufen und $PV(K) = 100$ leihen. Heute: $+3 - 18 - 80 + 100 = +5$. In einem Jahr: Aktie + Put − Call $= 105$ in jedem Fall, Kredit $-105$ → 0.', '$C - P = 3 - 18 = -15$, but $S - PV(K) = 80 - 105/1.05 = -20$. The left side is too expensive: sell the call (relatively expensive), buy the put (too cheap); also buy the share and borrow $PV(K) = 100$. Today: $+3 - 18 - 80 + 100 = +5$. In a year: share + put − call $= 105$ in every case, loan $-105$ → 0.'),
           },
           { t: 'num', q: L('Risikoloser Gewinn heute pro Paket?', 'Riskless profit today per package?'), a: 5, xp: 8, explain: '$3 - 18 - 80 + 105/1.05 = 5$' },
-          { t: 'narr', text: '(b) Suppose now that Travelling Salmon’s stock price follows a binomial process. In particular, each year the stock price moves up by 25% or down by 25% (so that next year Travelling Salmon’s stock price is either 100 or 60, etc.). The probability that the stock price moves up in a given year is 80%. Calculate the value of a 1 year European call option on 1 Travelling Salmon share with exercise price 80. Additionally, report the hedge ratio (delta) of this call option.' },
+          { t: 'narr', text: '(b) From now on, model Forelle’s share as a binomial tree: every year it gains or loses 25%, so it stands at 100 or 60 after one year. An up-move has a real-world probability of 80%. Value a European call with strike 80 and one year to run, and give its delta (hedge ratio).' },
           {
             t: 'num', q: L('(b) Wert des Ein-Jahres-Calls?', '(b) Value of the one-year call?'), a: 0.6 * 20 / 1.05, xp: 10,
             mistakes: [{ a: 0.8 * 20 / 1.05, fb: L('Die 80 % sind eine Falle: Echte Wahrscheinlichkeiten gehören nicht in den Optionspreis. Nimm $q = (1.05 - 0.75)/(1.25 - 0.75) = 0.6$.', 'The 80% is a trap: real probabilities do not belong in the option price. Use $q = (1.05 - 0.75)/(1.25 - 0.75) = 0.6$.') }],
             explain: '$q = 0.6$; $C = 0.6 \\times 20/1.05 = 11.43$',
           },
           { t: 'num', q: L('Delta des Calls?', 'Delta of the call?'), a: 0.5, dec: 3, xp: 6, explain: L('$\\Delta = (20 - 0)/(100 - 60) = 0.5$; $B = -0.5 \\times 60/1.05 = -28.57$; $C = 40 - 28.57 = 11.43$ ✓', '$\\Delta = (20 - 0)/(100 - 60) = 0.5$; $B = -0.5 \\times 60/1.05 = -28.57$; $C = 40 - 28.57 = 11.43$ ✓') },
-          { t: 'narr', text: '(c) Continue with the binomial set up from part b. Consider now a two year European call option on 1 Travelling Salmon share, with exercise price 80. Is the two year call option worth more or less than the one year call option?' },
+          { t: 'narr', text: '(c) Same tree as in (b). Now the European call with strike 80 runs for two years. Is it worth more than the one-year call, or less?' },
           {
             t: 'num', q: L('(c) Wert des Zwei-Jahres-Calls?', '(c) Value of the two-year call?'), a: 0.36 * 45 / 1.05 ** 2, xp: 10,
             explain: L('Endkurse 125, 75, 45 → Auszahlungen 45, 0, 0. $C = 0.6^2 \\times 45/1.05^2 = 14.69$ > 11.43: mehr Laufzeit, mehr Wert (keine Dividende).', 'End prices 125, 75, 45 → payoffs 45, 0, 0. $C = 0.6^2 \\times 45/1.05^2 = 14.69$ > 11.43: more time, more value (no dividend).'),
@@ -801,58 +801,58 @@
         ],
       },
       {
-        id: 'k9e2', title: L('PS7 · Aufgabe 8: Rabbit und Hawk', 'PS7 · Question 8: Rabbit and Hawk'), kind: 'exam', minutes: 10,
+        id: 'k9e2', title: L('PS7 · Aufgabe 8: Murmeli und Steinadler', 'PS7 · Question 8: Murmeli and Steinadler'), kind: 'exam', minutes: 10,
         blurb: L('Option auf ein Übernahmeangebot, Delta-Hedge, Wahrscheinlichkeiten', 'Option on a takeover bid, delta hedge, probabilities'),
         steps: [
-          { t: 'narr', text: 'Rabbit Inc. is the subject of a takeover bid from Hawk Corporation of 90 per share. Rabbit’s management are currently deciding whether to accept the offer. If the offer is accepted the share price will go to 90. If the offer is rejected, the share price will fall back to 50 per share. The decision will be announced tomorrow. The current share price of Rabbit is 60. There are call options on Rabbit with an exercise price of 80 which expire tomorrow evening (after the announcement).' },
+          { t: 'narr', text: 'Steinadler Holding offers 90 per share to take over Murmeli AG. Murmeli’s board will say yes or no tomorrow. With a yes the share jumps to 90, with a no it drops to 50. Today it trades at 60. Calls on Murmeli with strike 80 are also traded; they expire tomorrow night, when the answer is known.' },
           {
-            t: 'table', xp: 8, q: '(a) What will be the value of the option tomorrow evening if the bid succeeds / if it fails?',
+            t: 'table', xp: 8, q: '(a) What is the call worth tomorrow night after a yes / after a no?',
             cols: ['', L('Angebot angenommen', 'Bid succeeds'), L('Angebot abgelehnt', 'Bid fails')],
             rows: [{ label: L('Call ($K = 80$)', 'Call ($K = 80$)'), cells: [{ a: 10 }, { a: 0 }] }],
             explain: '$\\max[0, 90 - 80] = 10$, $\\max[0, 50 - 80] = 0$',
           },
           {
-            t: 'num', q: '(b) If you write calls on 100 Rabbit shares, how many Rabbit shares would you have to buy to become indifferent as to whether the bid succeeds or fails?', a: 25, dec: 0, xp: 10,
+            t: 'num', q: '(b) You have sold calls on 100 Murmeli shares. How many shares must you hold so that the board’s answer no longer matters to you?', a: 25, dec: 0, xp: 10,
             explain: L('$\\Delta = (10 - 0)/(90 - 50) = 0.25$ pro Call → $100 \\times 0.25 = 25$ Aktien.', '$\\Delta = (10 - 0)/(90 - 50) = 0.25$ per call → $100 \\times 0.25 = 25$ shares.'),
           },
           {
-            t: 'table', xp: 10, q: '(c) If you write the call and hedge with shares, how much will the portfolio be worth if the bid succeeds / if it fails?',
+            t: 'table', xp: 10, q: '(c) You have sold the calls and hold this number of shares. What is your position worth after a yes / after a no?',
             cols: ['', L('Angebot angenommen', 'Bid succeeds'), L('Angebot abgelehnt', 'Bid fails')],
             rows: [{ label: L('25 Aktien − 100 Calls', '25 shares − 100 calls'), cells: [{ a: 1250, dec: 0 }, { a: 1250, dec: 0 }] }],
             explain: '$25 \\times 90 - 100 \\times 10 = 1250$; $25 \\times 50 - 0 = 1250$',
           },
           {
-            t: 'num', q: '(d) How much would you have to be paid (per call) to make it worthwhile to write the option? (Ignore interest over one day.)', a: 2.5, xp: 10,
+            t: 'num', q: '(d) What is the lowest price per call at which selling it pays off? (Ignore interest over one day.)', a: 2.5, xp: 10,
             explain: L('Die 25 Aktien kosten heute $25 \\times 60 = 1500$, das Portfolio ist morgen sicher 1250 wert. Die 100 Calls müssen also 250 einbringen → **2.50 pro Call**.', 'The 25 shares cost $25 \\times 60 = 1500$ today; the portfolio is worth a sure 1,250 tomorrow. So the 100 calls must bring in 250 → **2.50 per call**.'),
           },
           {
-            t: 'reflect', xp: 10, q: '(e) If you believed that the probability of the bid succeeding was 25% / 50% / 75%, how would that affect your answer to part (d)?',
+            t: 'reflect', xp: 10, q: '(e) You think a yes has a probability of 25% / 50% / 75%. Does that change your price from (d)?',
             model: L('**Gar nicht.** Die Position aus 25 Aktien und 100 geschriebenen Calls ist in beiden Fällen 1250 wert – risikolos. Ihr Preis folgt allein aus dem Aktienkurs von 60, nicht aus der eigenen Wahrscheinlichkeit. Der Markt hat seine Einschätzung bereits in den Kurs gepackt: $60 = q \\times 90 + (1 - q) \\times 50$ → $q = 25\\%$ (ohne Zins). Damit ist auch $C = 0.25 \\times 10 = 2.50$. Wer glaubt, die Wahrscheinlichkeit sei 75 %, sollte Aktien kaufen – der Optionspreis relativ zur Aktie ändert sich dadurch nicht.', '**Not at all.** The position of 25 shares and 100 written calls is worth 1,250 in both cases – riskless. Its price follows from the share price of 60 alone, not from your own probability. The market has already put its assessment into the price: $60 = q \\times 90 + (1 - q) \\times 50$ → $q = 25\\%$ (ignoring interest). Hence $C = 0.25 \\times 10 = 2.50$. If you think the probability is 75%, buy the shares – the option price relative to the share does not change.'),
           },
         ],
       },
       {
-        id: 'k9e3', title: L('PS7 · Aufgabe 6: Buffelhead (BMA 22.6)', 'PS7 · Question 6: Buffelhead (BMA 22.6)'), kind: 'exam', minutes: 12,
+        id: 'k9e3', title: L('PS7 · Aufgabe 6: Haubentaucher (BMA 22.6)', 'PS7 · Question 6: Haubentaucher (BMA 22.6)'), kind: 'exam', minutes: 12,
         blurb: L('Zwei Perioden à sechs Monate, Delta, Aktie mit Calls nachbauen', 'Two six-month periods, delta, replicating the stock with calls'),
         steps: [
-          { t: 'narr', text: L('**Two-step binomial model (BMA S22-2):** Buffelheads Aktie kostet 220 und kann sich in jeder Sechs-Monats-Periode halbieren oder verdoppeln (entspricht einer Standardabweichung von 98 %). Ein Call mit Laufzeit einem Jahr hat einen Ausübungspreis von 165. Der Zins beträgt 21 % pro Jahr.', '**Two-step binomial model (BMA S22-2):** Buffelhead’s stock price is 220 and could halve or double in each six-month period (equivalent to a standard deviation of 98%). A one-year call option has an exercise price of 165. The interest rate is 21% a year.') },
+          { t: 'narr', text: L('**Two-step binomial model (BMA S22-2):** Die Aktie der Haubentaucher AG kostet 220 und kann sich in jeder Sechs-Monats-Periode halbieren oder verdoppeln (entspricht einer Standardabweichung von 98 %). Ein Call mit Laufzeit einem Jahr hat einen Ausübungspreis von 165. Der Zins beträgt 21 % pro Jahr.', '**Two-step binomial model (BMA S22-2):** Haubentaucher AG trades at 220; every six months the share either doubles or loses half its value (equivalent to a standard deviation of 98%). A call with strike 165 runs for one year. Interest is 21% a year.') },
           {
-            t: 'num', q: L('(a) Wert des Buffelhead-Calls?', '(a) Value of the Buffelhead call?'), a: (0.16 * 715 + 2 * 0.4 * 0.6 * 55) / 1.21, xp: 14,
+            t: 'num', q: L('(a) Wert des Haubentaucher-Calls?', '(a) Value of the Haubentaucher call?'), a: (0.16 * 715 + 2 * 0.4 * 0.6 * 55) / 1.21, xp: 14,
             hints: [L('Pro Periode (6 Monate): $R = \\sqrt{1.21} = 1.1$.', 'Per period (6 months): $R = \\sqrt{1.21} = 1.1$.')],
             mistakes: [{ a: (() => { const q = (1.21 - 0.5) / 1.5; return (q * q * 715 + 2 * q * (1 - q) * 55) / 1.21 ** 2; })(), fb: L('21 % gilt pro **Jahr**. Pro Halbjahr ist $R = 1.1$, also $q = (1.1 - 0.5)/(2 - 0.5) = 0.4$.', '21% is per **year**. Per half-year $R = 1.1$, so $q = (1.1 - 0.5)/(2 - 0.5) = 0.4$.') }],
             explain: L('Endkurse 880, 220, 55 → Auszahlungen 715, 55, 0. $q = 0.4$. $C = \\frac{0.4^2 \\times 715 + 2 \\times 0.4 \\times 0.6 \\times 55}{1.21} = \\frac{114.4 + 26.4}{1.21} = 116.36$', 'End prices 880, 220, 55 → payoffs 715, 55, 0. $q = 0.4$. $C = \\frac{0.4^2 \\times 715 + 2 \\times 0.4 \\times 0.6 \\times 55}{1.21} = \\frac{114.4 + 26.4}{1.21} = 116.36$'),
           },
           {
-            t: 'table', xp: 12, q: L('(b) Delta für die zweiten sechs Monate, wenn die Aktie (1) auf 440 gestiegen bzw. (2) auf 110 gefallen ist.', '(b) Option delta for the second six months if the stock price (1) rises to 440 or (2) falls to 110.'),
+            t: 'table', xp: 12, q: L('(b) Delta für die zweiten sechs Monate, wenn die Aktie (1) auf 440 gestiegen bzw. (2) auf 110 gefallen ist.', '(b) Delta of the call in the second half-year when the share stands at (1) 440 or (2) 110.'),
             cols: ['', '$S = 440$', '$S = 110$'],
             rows: [{ label: '$\\Delta$', cells: [{ a: 1, dec: 3 }, { a: 1 / 3, dec: 3 }] }],
             explain: '$\\Delta_u = (715 - 55)/(880 - 220) = 1$; $\\Delta_d = (55 - 0)/(220 - 55) = 0.333$',
           },
           {
-            t: 'reflect', xp: 8, q: L('(c) Wie verändert sich das Delta mit dem Aktienkurs? Erkläre intuitiv.', '(c) How does the call option delta vary with the level of the stock price? Explain intuitively why.'),
+            t: 'reflect', xp: 8, q: L('(c) Wie verändert sich das Delta mit dem Aktienkurs? Erkläre intuitiv.', '(c) What happens to the call’s delta when the share price moves? Give the intuition.'),
             model: L('Bei 440 wird der Call **sicher** ausgeübt (beide Endkurse über 165) → er verhält sich wie die Aktie, $\\Delta = 1$. Wäre er sicher wertlos, wäre $\\Delta = 0$. Dazwischen, wenn unklar ist, ob ausgeübt wird, liegt $\\Delta$ zwischen 0 und 1. Steigt der Kurs, wird Ausübung wahrscheinlicher → $\\Delta$ steigt; fällt er, sinkt $\\Delta$.', 'At 440 the call is **certain** to be exercised (both end prices above 165) → it behaves like the stock, $\\Delta = 1$. If it were certain to expire worthless, $\\Delta = 0$. In between, when exercise is uncertain, $\\Delta$ lies between 0 and 1. As the price rises, exercise becomes more likely → $\\Delta$ rises; as it falls, $\\Delta$ falls.'),
           },
-          { t: 'narr', text: L('(d) Im Monat 6 steht Buffelhead bei 110. Wie kannst du jetzt eine Investition in die Aktie mit Calls und risikoloser Anlage nachbauen?', '(d) Suppose that in month 6 the Buffelhead stock price is 110. How, at that point, could you replicate an investment in the stock by a combination of call options and risk-free lending?') },
+          { t: 'narr', text: L('(d) Im Monat 6 steht Haubentaucher bei 110. Wie kannst du jetzt eine Investition in die Aktie mit Calls und risikoloser Anlage nachbauen?', '(d) Six months later Haubentaucher trades at 110. Which mix of calls and risk-free lending now behaves exactly like the share?') },
           { t: 'num', q: L('Wie viele Calls brauchst du pro Aktie?', 'How many calls do you need per share?'), a: 3, dec: 0, xp: 6, explain: L('$1/\\Delta = 1/(1/3) = 3$ Calls.', '$1/\\Delta = 1/(1/3) = 3$ calls.') },
           {
             t: 'num', q: L('Ein Call ist im Monat 6 bei $S = 110$ $0.4 \\times 55/1.1 = 20$ wert. Wie viel legst du risikolos an?', 'At month 6 with $S = 110$ a call is worth $0.4 \\times 55/1.1 = 20$. How much do you lend risk-free?'), a: 50, xp: 8,

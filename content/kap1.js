@@ -585,16 +585,16 @@
       },
     ],
 
-    /* ================= Prüfungs-Simulator (Originale PS1) ================= */
+    /* ================= Prüfungs-Simulator (PS1) ================= */
     exam: [
       {
-        id: 'k1e1', title: L('PS1 · Aufgabe 1: Project X', 'PS1 · Question 1: Project X'), kind: 'exam', minutes: 15,
+        id: 'k1e1', title: L('PS1 · Aufgabe 1: Projekt Kappa', 'PS1 · Question 1: Project Kappa'), kind: 'exam', minutes: 15,
         blurb: L('Cash-Flow-Tabelle und NPV', 'Cash flow table and NPV'),
         steps: [
-          { t: 'narr', text: 'Project X requires a capital investment of 50 and will last for three years. Tax depreciation is straight line over 2 years (50 % in year 1 and 50 % in year 2). The scrap value is 0. Expected EBITD is 125 in year 1, 75 in year 2, and 50 in year 3. No working capital is required. The corporate tax rate is 30 % and the (all equity) opportunity cost of capital is 10 %.' },
+          { t: 'narr', text: 'Project Kappa costs 50 upfront and runs for three years. For tax purposes the outlay is written off evenly over the first two years (25 each), with nothing left to sell at the end. EBITD is forecast at 125, 75 and 50 for years 1 to 3. Working capital is not needed. Profits are taxed at 30 %, and an all-equity investor would require 10 %.' },
           {
             t: 'table', xp: 30,
-            q: 'Assuming all equity financing, set out the cash flow projections, the discount factors and the present values.',
+            q: 'Treat the project as fully equity-financed. Work out the yearly cash flows, discount factors and present values.',
             cols: ['', 't = 0', 't = 1', 't = 2', 't = 3'],
             rows: [
               { label: 'EBITD', dec: 0, cells: ['–', 125, 75, 50] },
@@ -607,26 +607,26 @@
             ],
             hints: ['Taxes = (EBITD − depreciation) × 30%.', 'Cash flow = EBITD − taxes.'],
           },
-          { t: 'num', q: 'NPV of Project X?', a: G.npv(0.1, [-50, 95, 60, 35]), xp: 10, explain: '$-50 + 86.36 + 49.59 + 26.30 = 112.25$' },
+          { t: 'num', q: 'What is the NPV of Project Kappa?', a: G.npv(0.1, [-50, 95, 60, 35]), xp: 10, explain: '$-50 + 86.36 + 49.59 + 26.30 = 112.25$' },
         ],
       },
       {
-        id: 'k1e2', title: L('PS1 · Aufgabe 2: ABC Corp', 'PS1 · Question 2: ABC Corp'), kind: 'exam', minutes: 8,
+        id: 'k1e2', title: L('PS1 · Aufgabe 2: Neue Widget-Linie', 'PS1 · Question 2: New widget line'), kind: 'exam', minutes: 8,
         blurb: L('Realer Zins und Preiserhöhung pro Widget', 'Real rate and price increase per widget'),
         steps: [
-          { t: 'narr', text: 'ABC Corp produces 100 million widgets a year. Each widget costs 10 to produce. The firm is considering upgrading its widget producing machine. This will cost 100 million. The nominal cost of capital is 10.16 % and the rate of inflation is 2 %.' },
-          { t: 'num', q: '(a) What is the real cost of capital? (in %)', unit: '%', a: 8, tol: { abs: 0.02 }, xp: 6, explain: '$1.1016/1.02 - 1 = 8\\%$' },
-          { t: 'num', q: '(b) If the machine has a life of 20 years, by how much must ABC raise the price of a widget (in real terms) to recoup the cost of upgrading? (3 decimals)', dec: 3, a: 100 / G.af(0.08, 20) / 100, xp: 10, hints: ['$AF_{8\\%,20} = 9.8181$'], explain: L('$EAC = 100/9.8181 = 10.185$ Mio. pro Jahr → $10.185/100 = 0.102$ pro Widget.', '$EAC = 100/9.8181 = 10.185$m per year → $10.185/100 = 0.102$ per widget.') },
+          { t: 'narr', text: 'A widget maker turns out 100 million widgets per year at a unit cost of 10. Management is thinking about modernising the production line for 100 million. In nominal terms capital costs 10.16 %, while prices rise by 2 % a year.' },
+          { t: 'num', q: '(a) Find the cost of capital in real terms. (in %)', unit: '%', a: 8, tol: { abs: 0.02 }, xp: 6, explain: '$1.1016/1.02 - 1 = 8\\%$' },
+          { t: 'num', q: '(b) The new line runs for 20 years. Which real price increase per widget just pays for it? (3 decimals)', dec: 3, a: 100 / G.af(0.08, 20) / 100, xp: 10, hints: ['$AF_{8\\%,20} = 9.8181$'], explain: L('$EAC = 100/9.8181 = 10.185$ Mio. pro Jahr → $10.185/100 = 0.102$ pro Widget.', '$EAC = 100/9.8181 = 10.185$m per year → $10.185/100 = 0.102$ per widget.') },
         ],
       },
       {
         id: 'k1e3', title: L('PS1 · Aufgabe 3: Machines A and B', 'PS1 · Question 3: Machines A and B'), kind: 'exam', minutes: 8,
         blurb: 'Equivalent annual costs',
         steps: [
-          { t: 'narr', text: 'Machine A costs 20 to build and 3.5 to operate each year thereafter. It lasts for 10 years. Machine B costs 10 to build and 7 each year thereafter. It lasts for 5 years. The cost of capital is 8 %. All numbers are in real terms.' },
+          { t: 'narr', text: 'You can choose between two machines. A: purchase price 20, running costs 3.5 per year, service life 10 years. B: purchase price 10, running costs 7 per year, service life 5 years. Everything is stated in real terms, and the real discount rate is 8 %.' },
           { t: 'num', q: 'Equivalent annual cost of machine A?', a: 20 / G.af(0.08, 10) + 3.5, xp: 8, explain: '$20/6.7101 + 3.5 = 6.48$' },
           { t: 'num', q: 'Equivalent annual cost of machine B?', a: 10 / G.af(0.08, 5) + 7, xp: 8, explain: '$10/3.9927 + 7 = 9.50$' },
-          { t: 'choice', q: 'Which machine should you pick?', options: [{ text: 'A', ok: true }, { text: 'B', ok: false }], explain: L('A hat die tiefere EAC (6.48 < 9.50).', 'A has the lower EAC (6.48 < 9.50).') },
+          { t: 'choice', q: 'Which of the two is the better choice?', options: [{ text: 'A', ok: true }, { text: 'B', ok: false }], explain: L('A hat die tiefere EAC (6.48 < 9.50).', 'A has the lower EAC (6.48 < 9.50).') },
         ],
       },
       {
@@ -634,7 +634,7 @@
         blurb: L('Diskussionsfrage', 'Discussion question'),
         steps: [
           {
-            t: 'reflect', xp: 12, q: 'Discuss some of the problems that can arise when using the internal rate of return (IRR) to appraise projects.',
+            t: 'reflect', xp: 12, q: 'Where can the internal rate of return (IRR) lead you astray when you judge projects? Name several pitfalls.',
             model: L('1. **Leihen vs. Verleihen:** Für Projekte mit Einzahlung zuerst ist eine hohe IRR schlecht.\n2. **Mehrere / keine IRRs** bei mehreren Vorzeichenwechseln.\n3. **Sich ausschliessende Projekte:** Skala und Timing – IRR-Ranking ≠ NPV-Ranking.\n4. **Zinsstruktur:** Unterschiedliche Zinssätze je Laufzeit – keine eindeutige Hürde.\n\n→ NPV ist das verlässlichere Kriterium.', '1. **Lending vs. borrowing:** for projects with an inflow first, a high IRR is bad.\n2. **Multiple / no IRRs** with several sign changes.\n3. **Mutually exclusive projects:** scale and timing – IRR ranking ≠ NPV ranking.\n4. **Term structure:** different rates by maturity – no unique hurdle.\n\n→ NPV is the more reliable criterion.'),
           },
         ],
